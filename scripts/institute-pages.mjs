@@ -13,9 +13,20 @@ const sec = (no, id, title, inner, cls = "") => `
 </section>`;
 
 
+// 배너 사진 초점 [넓은 화면, 휴대폰] — 머리가 잘리지 않도록 사진마다 지정
+const HERO_POS = {
+  "leaflet/sel/hero.jpg": ["50% 18%", "38% 50%"],
+  "leaflet/ai/hero.jpg": ["50% 12%", "38% 50%"],
+  "leaflet/math/hero.jpg": ["50% 12%", "55% 50%"],
+  "leaflet/english/hero.jpg": ["50% 20%", "70% 50%"],
+  "institutes/id.jpg": ["50% 40%", "30% 50%"],
+  "institutes/art.jpg": ["50% 0%", "60% 50%"],
+  "institutes/health.jpg": ["50% 25%", "45% 50%"],
+};
+const heroPos = (img) => { const k = Object.keys(HERO_POS).find((x) => img.endsWith(x)); return k ? ` style="--pos:${HERO_POS[k][0]};--pos-m:${HERO_POS[k][1]}"` : ""; };
 const hero = (img, alt, kicker, title, lead, sub) => `
 <section class="ip-hero">
-  <img class="ip-hero-img" src="${img}" alt="${alt}" fetchpriority="high">
+  <img class="ip-hero-img" src="${img}" alt="${alt}" fetchpriority="high"${heroPos(img)}>
   <div class="ip-hero-in wrap">
     <span class="ip-kicker">${kicker}</span>
     <h1>${title}</h1>
@@ -65,7 +76,7 @@ export const INSTITUTE_PAGES = {
       ];
       return `
 <section class="ip-hero">
-  <img class="ip-hero-img" src="${im("hero.jpg")}" alt="SEL 연구소에서 활동하는 아이들" fetchpriority="high">
+  <img class="ip-hero-img" src="${im("hero.jpg")}" alt="SEL 연구소에서 활동하는 아이들" fetchpriority="high"${heroPos(im("hero.jpg"))}>
   <div class="ip-hero-in wrap">
     <span class="ip-kicker">FOX SEL · 마음과 관계를 배우는</span>
     <h1>SEL 연구소</h1>

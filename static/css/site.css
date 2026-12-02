@@ -1614,7 +1614,8 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-u
 .ip-switch a{flex:none;padding:14px 14px;font-weight:700;font-size:14.5px;color:var(--ink3);text-decoration:none;border-bottom:3px solid transparent}
 .ip-switch a[aria-current=page]{color:var(--navy);border-bottom-color:var(--mint)}
 .ip-hero{position:relative;min-height:min(72vh,640px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.ip-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ip-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+@media (max-width:720px){.ip-hero-img{object-position:var(--pos-m,var(--pos,center))}}
 .ip-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,52,.82) 0%,rgba(28,18,52,.55) 45%,rgba(28,18,52,0) 80%)}
 .ip-hero-in{position:relative;z-index:1;padding-top:80px;padding-bottom:64px;width:100%}
 .ip-kicker{font-weight:800;font-size:14px;letter-spacing:.06em;color:#d8ccf2}
