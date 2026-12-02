@@ -70,7 +70,7 @@ const ext = 'target="_blank" rel="noopener"';
 const rxBox = (kind, id) => `<section class="rx" data-rx="${kind}" data-rx-id="${esc(id)}" aria-label="좋아요와 댓글" hidden></section>`;
 
 // ── 공통 틀 ─────────────────────────────────────────────
-// file: dist 기준 경로 (예: "about/institutes/index.html"), key: 메뉴에서 현재 위치 표시용
+// file: dist 기준 경로 (예: "about/lab/index.html"), key: 메뉴에서 현재 위치 표시용
 const API_BASE = (process.env.FOXLC_API ?? config.apiBase ?? "").replace(/\/$/, "");
 function layout({ file, key, title, description = DESC, body, image, board, member, rx, stats, staff, noindex, jsonld, ogType }) {
   const depth = file.split("/").length - 1;
@@ -126,7 +126,7 @@ ${file === "index.html" ? `<link rel="preload" as="image" href="${r}img/hero.jpg
         <ul class="sub">
           <li><a href="${r}about/"${cur("about/us")}>About Us</a></li>
           <li><a href="${r}about/experts/"${cur("about/experts")}>전문가 소개</a></li>
-          <li><a href="${r}about/institutes/"${cur("about/institutes")}>연구소 소개</a></li>
+          <li><a href="${r}about/lab/"${cur("about/lab")}>연구소 소개</a></li>
           <li><a href="${r}about/facilities/"${cur("about/facilities")}>센터 시설</a></li>
           <li><a href="${r}about/agreements/"${cur("about/agreements")}>교육 협약</a></li>
           <li><a href="${r}about/directions/"${cur("about/directions")}>오시는 길</a></li>
@@ -267,7 +267,7 @@ page({
     <p>폭스러닝센터는 전문성과 따뜻함으로 아이의 성장을 지원합니다.</p>
     <div class="actions">
       <a class="btn mint" href="${r}about/experts/">전문가 소개</a>
-      <a class="btn mint" href="${r}about/institutes/">연구소 소개</a>
+      <a class="btn mint" href="${r}about/lab/">연구소 소개</a>
       <a class="btn ghost" href="#contact">문의하기</a>
     </div>
   </div>
@@ -478,7 +478,7 @@ const INSTITUTES = [
 ];
 
 page({
-  file: "about/institutes/index.html", key: "about/institutes", title: "연구소 소개",
+  file: "about/lab/index.html", key: "about/lab", title: "연구소 소개",
   description: "SEL·AI·언어·미술·수리·튼튼 여섯 연구소와 SEL 센터를 소개합니다.",
   body: (r) => `
 <div class="page-head"><div class="wrap">
@@ -489,11 +489,11 @@ page({
 <div class="page-body"><div class="wrap">
   <div class="inst-grid">
     ${INSTITUTES.map((x) => `<article class="inst${x.hl ? " hl" : ""}">
-      ${INSTITUTE_PAGES[x.id] ? `<a class="inst-photo" href="${r}about/institutes/${x.id}/" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></a>` : `<button class="inst-photo" type="button" data-inst="${x.id}" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></button>`}
+      ${INSTITUTE_PAGES[x.id] ? `<a class="inst-photo" href="${r}about/lab/${x.id}/" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></a>` : `<button class="inst-photo" type="button" data-inst="${x.id}" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></button>`}
       <div class="inst-body">
         <div class="tagline">${esc(x.tagline)}</div>
         <h2>${esc(x.name)}</h2>
-        ${INSTITUTE_PAGES[x.id] ? `<a class="btn ${x.hl ? "mint" : "navy"}" href="${r}about/institutes/${x.id}/">자세히 보기 <span aria-hidden="true">→</span></a>` : `<button class="btn ${x.hl ? "mint" : "navy"} inst-more" type="button" data-inst="${x.id}" aria-haspopup="dialog">자세히 보기 <span aria-hidden="true">→</span></button>`}
+        ${INSTITUTE_PAGES[x.id] ? `<a class="btn ${x.hl ? "mint" : "navy"}" href="${r}about/lab/${x.id}/">자세히 보기 <span aria-hidden="true">→</span></a>` : `<button class="btn ${x.hl ? "mint" : "navy"} inst-more" type="button" data-inst="${x.id}" aria-haspopup="dialog">자세히 보기 <span aria-hidden="true">→</span></button>`}
       </div>
     </article>`).join("\n    ")}
   </div>
@@ -545,12 +545,12 @@ INSTITUTES.forEach((i) => { if (!INSTITUTE_PAGES[i.id]) INSTITUTE_PAGES[i.id] = 
 Object.entries(INSTITUTE_PAGES).forEach(([id, P]) => {
   const x = INSTITUTES.find((i) => i.id === id);
   page({
-    file: `about/institutes/${id}/index.html`, key: "about/institutes", title: P.name, description: P.description,
+    file: `about/lab/${id}/index.html`, key: "about/lab", title: P.name, description: P.description,
     image: `img/leaflet/${id}/hero.jpg`,
     body: (r) => {
       const d = instDetails[id] || {};
       const gallery = (d.photos || []).map((ph) => ({ src: `${r}img/institutes/${id}/${ph.file}`, caption: ph.caption || "" }));
-      return `<nav class="ip-switch" aria-label="연구소 바로가기"><div class="wrap">${INSTITUTES.map((i) => INSTITUTE_PAGES[i.id] ? `<a href="${r}about/institutes/${i.id}/"${i.id === id ? ' aria-current="page"' : ""}>${esc(i.name)}</a>` : `<a href="${r}about/institutes/#${i.id}">${esc(i.name)}</a>`).join("")}</div></nav>
+      return `<nav class="ip-switch" aria-label="연구소 바로가기"><div class="wrap">${INSTITUTES.map((i) => INSTITUTE_PAGES[i.id] ? `<a href="${r}about/lab/${i.id}/"${i.id === id ? ' aria-current="page"' : ""}>${esc(i.name)}</a>` : `<a href="${r}about/lab/#${i.id}">${esc(i.name)}</a>`).join("")}</div></nav>
 <div class="ip ip-${P.theme}">${P.body(r, gallery, x)}</div>`;
     },
   });
@@ -644,6 +644,15 @@ page({
   body: (r) => `<script>location.replace("${r}about/experts/")</script>
 <div class="page-body"><div class="wrap"><p class="rc-empty"><a href="${r}about/experts/">전문가 소개</a> 페이지로 이동합니다.</p></div></div>`,
 });
+
+// 예전 연구소 주소(/about/institutes/…) → /about/lab/… 로 이동 (검색·공유된 링크 보존)
+for (const sub of ["", "sel/", "ai/", "math/", "english/", "id/", "art/", "health/"]) {
+  page({
+    file: `about/institutes/${sub}index.html`, key: "about/lab", title: "연구소 소개", noindex: true,
+    body: (r) => `<link rel="canonical" href="https://foxlc.foxconnect.kr/about/lab/${sub}"><script>location.replace("${r}about/lab/${sub}" + location.hash)</script>
+<div class="page-body"><div class="wrap"><p class="rc-empty"><a href="${r}about/lab/${sub}">연구소 소개</a> 페이지로 이동합니다.</p></div></div>`,
+  });
+}
 
 // ── 전문가 소개 (자문 · 공동 연구 교수진) ─────────────────
 const EXPERTS = [
@@ -1341,7 +1350,7 @@ page({
   body: (r) => {
     const L = (href, text, out) => `<li><a href="${out ? href : r + href}"${out ? ` ${ext} class="ext"` : ""}>${text}</a></li>`;
     const groups = [
-      ["센터 소개", [L("about/", "About Us"), L("about/experts/", "전문가 소개"), L("about/institutes/", "연구소 소개"), L("about/facilities/", "센터 시설"), L("about/agreements/", "교육 협약"), L("about/directions/", "오시는 길")]],
+      ["센터 소개", [L("about/", "About Us"), L("about/experts/", "전문가 소개"), L("about/lab/", "연구소 소개"), L("about/facilities/", "센터 시설"), L("about/agreements/", "교육 협약"), L("about/directions/", "오시는 길")]],
       ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("column/", "SEL 칼럼"), L("videos/#videos", "폭스 YouTube")]],
       ["감정체크", [L("emotion-check/", "감정체크 체험"), L("growth/", "성장관리 시스템")]],
       ["프로그램", [L(CAMP_URL, "글로벌캠프", true), L(INST_URL, "기관 체험", true)]],
