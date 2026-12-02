@@ -1670,6 +1670,8 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-u
 .ip-facts dt{font-weight:800;color:var(--ip)}.ip-facts dd{margin:0;color:#3c3c48}
 .ip-strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .ip-strip figure{margin:0;scroll-snap-align:start}
+.ip-strip.is-flow{scroll-snap-type:none;scrollbar-width:none}
+.ip-strip.is-flow::-webkit-scrollbar{display:none}
 .ip-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
 .ip-strip figcaption{margin-top:8px;font-weight:700;font-size:15px}
 .ip-hint{font-size:13.5px!important;color:#8a8aa0!important;text-align:right}
