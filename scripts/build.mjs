@@ -16,7 +16,7 @@ const agreementData = await json("data/agreements.json");
 const researchers = await json("data/researchers.json");
 const instDetails = await json("data/institute-details.json");
 const { LEAFLETS } = await import("./leaflets.mjs");
-const { INSTITUTE_PAGES } = await import("./institute-pages.mjs");
+const { INSTITUTE_PAGES, simplePage } = await import("./institute-pages.mjs");
 const history = await json("data/history.json");
 const columns = existsSync(path.join(ROOT, "data/columns.json")) ? await json("data/columns.json") : [];
 const mdSrc = await readFile(path.join(ROOT, "static/js/md.js"), "utf8");
@@ -498,6 +498,7 @@ page({
     </article>`).join("\n    ")}
   </div>
 </div></div>
+<script>(function(){var h=location.hash.slice(1);if(/^(sel|ai|english|art|math|health|id)$/.test(h))location.replace(h+"/");})()</script>
 ${INSTITUTES.filter((x) => !INSTITUTE_PAGES[x.id]).map((x) => {
   const d = instDetails[x.id] || {};
   const photos = [{ src: `${r}img/institutes/${x.id}.jpg`, caption: `${x.name} 활동 공간` },
@@ -540,6 +541,7 @@ ${gal}    <div class="im-text">
 });
 
 // ── 연구소 전용 페이지 (scripts/institute-pages.mjs) ─────────
+INSTITUTES.forEach((i) => { if (!INSTITUTE_PAGES[i.id]) INSTITUTE_PAGES[i.id] = simplePage(i); });
 Object.entries(INSTITUTE_PAGES).forEach(([id, P]) => {
   const x = INSTITUTES.find((i) => i.id === id);
   page({
@@ -549,7 +551,7 @@ Object.entries(INSTITUTE_PAGES).forEach(([id, P]) => {
       const d = instDetails[id] || {};
       const gallery = (d.photos || []).map((ph) => ({ src: `${r}img/institutes/${id}/${ph.file}`, caption: ph.caption || "" }));
       return `<nav class="ip-switch" aria-label="연구소 바로가기"><div class="wrap">${INSTITUTES.map((i) => INSTITUTE_PAGES[i.id] ? `<a href="${r}about/institutes/${i.id}/"${i.id === id ? ' aria-current="page"' : ""}>${esc(i.name)}</a>` : `<a href="${r}about/institutes/#${i.id}">${esc(i.name)}</a>`).join("")}</div></nav>
-<div class="ip ip-${P.theme}">${P.body(r, gallery)}</div>`;
+<div class="ip ip-${P.theme}">${P.body(r, gallery, x)}</div>`;
     },
   });
 });
