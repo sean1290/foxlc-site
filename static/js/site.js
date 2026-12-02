@@ -603,3 +603,24 @@
     targets.forEach(function (t) { io.observe(t); });
   }
 })();
+
+/* 연구소 페이지: 사진 띠 자동 슬라이드 (마우스·터치·포커스 중 정지, 화면 밖·모션 줄이기 설정 시 정지) */
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".ip-strip").forEach(function (el) {
+    var hold = false, seen = false, last = 0;
+    var stop = function () { hold = true; last = Date.now(); };
+    var go = function () { hold = false; last = Date.now(); };
+    el.addEventListener("mouseenter", stop); el.addEventListener("mouseleave", go);
+    el.addEventListener("touchstart", stop, { passive: true }); el.addEventListener("touchend", go);
+    el.addEventListener("focusin", stop); el.addEventListener("focusout", go);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(el); else seen = true;
+    setInterval(function () {
+      if (hold || !seen || document.hidden || Date.now() - last < 3000) return;
+      var f = el.querySelector("figure"); if (!f) return;
+      var step = f.getBoundingClientRect().width + 16;
+      var end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: end ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    }, 3500);
+  });
+})();

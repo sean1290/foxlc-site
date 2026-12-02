@@ -28,7 +28,7 @@ const toc = (items, id) => `<nav class="ip-toc" aria-label="이 페이지 목차
 </div></nav>`;
 const powers = (list) => `<ul class="ip-powers">${list.map(([img, b, t]) => `<li>${img ? `<img src="${img}" alt="">` : ""}<b>${b}</b><span>${t}</span></li>`).join("")}</ul>`;
 const strip = (list) => `<div class="ip-strip" tabindex="0" aria-label="활동 사진 (옆으로 넘겨 보기)">${list.map(([src, cap]) => `<figure><img src="${src}" alt="${esc(cap || "활동 사진")}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>
-    <p class="ip-hint">옆으로 넘겨 더 보기 →</p>`;
+    <p class="ip-hint">자동으로 넘어가요 · 옆으로 넘겨 더 보기 →</p>`;
 const cta = (r, name, title, items, target) => `
 <section class="ip-cta" id="contact-inst"><div class="wrap">
   <div class="ip-cta-text">
@@ -136,7 +136,7 @@ ${sec("05", "gallery", "활동 모습", `
       ${[["act-weather.jpg", "마음 날씨 일기 예보"], ["act-calming.jpg", "Calming Jar"], ["act-neural.jpg", "The Neural Web"]].map(([f, c]) => `<figure><img src="${im(f)}" alt="${c} 활동" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}
       ${gallery.map((g) => `<figure><img src="${g.src}" alt="${esc(g.caption || "SEL 연구소 활동 사진")}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>
-    <p class="ip-hint">옆으로 넘겨 더 보기 →</p>`)}
+    <p class="ip-hint">자동으로 넘어가요 · 옆으로 넘겨 더 보기 →</p>`)}
 
 ${sec("06", "growx", "Grow X SEL과 함께합니다", `
     <div class="ip-row">
