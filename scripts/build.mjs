@@ -16,6 +16,7 @@ const agreementData = await json("data/agreements.json");
 const researchers = await json("data/researchers.json");
 const instDetails = await json("data/institute-details.json");
 const { LEAFLETS } = await import("./leaflets.mjs");
+const { INSTITUTE_PAGES } = await import("./institute-pages.mjs");
 const history = await json("data/history.json");
 const columns = existsSync(path.join(ROOT, "data/columns.json")) ? await json("data/columns.json") : [];
 const mdSrc = await readFile(path.join(ROOT, "static/js/md.js"), "utf8");
@@ -488,16 +489,16 @@ page({
 <div class="page-body"><div class="wrap">
   <div class="inst-grid">
     ${INSTITUTES.map((x) => `<article class="inst${x.hl ? " hl" : ""}">
-      <button class="inst-photo" type="button" data-inst="${x.id}" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></button>
+      ${INSTITUTE_PAGES[x.id] ? `<a class="inst-photo" href="${r}about/institutes/${x.id}/" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></a>` : `<button class="inst-photo" type="button" data-inst="${x.id}" aria-label="${esc(x.name)} 자세히 보기"><img src="${r}img/institutes/${x.id}.jpg" alt="${esc(x.name)} 활동 공간" loading="lazy"></button>`}
       <div class="inst-body">
         <div class="tagline">${esc(x.tagline)}</div>
         <h2>${esc(x.name)}</h2>
-        <button class="btn ${x.hl ? "mint" : "navy"} inst-more" type="button" data-inst="${x.id}" aria-haspopup="dialog">자세히 보기 <span aria-hidden="true">→</span></button>
+        ${INSTITUTE_PAGES[x.id] ? `<a class="btn ${x.hl ? "mint" : "navy"}" href="${r}about/institutes/${x.id}/">자세히 보기 <span aria-hidden="true">→</span></a>` : `<button class="btn ${x.hl ? "mint" : "navy"} inst-more" type="button" data-inst="${x.id}" aria-haspopup="dialog">자세히 보기 <span aria-hidden="true">→</span></button>`}
       </div>
     </article>`).join("\n    ")}
   </div>
 </div></div>
-${INSTITUTES.map((x) => {
+${INSTITUTES.filter((x) => !INSTITUTE_PAGES[x.id]).map((x) => {
   const d = instDetails[x.id] || {};
   const photos = [{ src: `${r}img/institutes/${x.id}.jpg`, caption: `${x.name} 활동 공간` },
     ...(d.photos || []).map((ph) => ({ src: `${r}img/institutes/${x.id}/${ph.file}`, caption: ph.caption || "" }))];
@@ -536,6 +537,21 @@ ${gal}    <div class="im-text">
 `}
 </dialog>`;
 }).join("\n")}`,
+});
+
+// ── 연구소 전용 페이지 (scripts/institute-pages.mjs) ─────────
+Object.entries(INSTITUTE_PAGES).forEach(([id, P]) => {
+  const x = INSTITUTES.find((i) => i.id === id);
+  page({
+    file: `about/institutes/${id}/index.html`, key: "about/institutes", title: P.name, description: P.description,
+    image: `img/leaflet/${id}/hero.jpg`,
+    body: (r) => {
+      const d = instDetails[id] || {};
+      const gallery = (d.photos || []).map((ph) => ({ src: `${r}img/institutes/${id}/${ph.file}`, caption: ph.caption || "" }));
+      return `<nav class="ip-switch" aria-label="연구소 바로가기"><div class="wrap">${INSTITUTES.map((i) => INSTITUTE_PAGES[i.id] ? `<a href="${r}about/institutes/${i.id}/"${i.id === id ? ' aria-current="page"' : ""}>${esc(i.name)}</a>` : `<a href="${r}about/institutes/#${i.id}">${esc(i.name)}</a>`).join("")}</div></nav>
+<div class="ip ip-${P.theme}">${P.body(r, gallery)}</div>`;
+    },
+  });
 });
 
 // ── About Us ───────────────────────────────────────────
