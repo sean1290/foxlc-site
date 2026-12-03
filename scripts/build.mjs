@@ -151,7 +151,6 @@ ${file === "index.html" ? `<link rel="preload" as="image" href="${r}img/hero.jpg
       </div>
       <div class="nav-item"><a class="nav-top ext" href="${CAMP_URL}" ${ext}>글로벌캠프</a></div>
       <div class="nav-item"><a class="nav-top ext" href="${INST_URL}" ${ext}>기관 체험</a></div>
-      <div class="nav-item"><a class="nav-top nav-staff" href="${r}staff/"${top("staff")}><span class="nav-lock" aria-hidden="true"></span>연구원 자료실</a></div>
       <a class="btn line sm nav-cta nav-login" href="${r}member/"${key === "member" ? ' aria-current="page"' : ""}>로그인</a>
       <a class="btn navy sm nav-cta" href="${r}#contact">문의하기</a>
     </nav>
@@ -189,7 +188,7 @@ ${body(r)}
       <a href="https://foxconnect.kr/index.do" ${ext}>FOX CONNECT</a>
       <a href="https://www.growxeducation.com/sel" ${ext}>Grow X Education</a>
     </nav>
-    <div class="copy"><span>© 2026 폭스러닝센터</span><span class="foot-links"><a class="privacy-link" href="${r}sitemap/">사이트맵</a><a class="privacy-link" href="${r}recruit/">채용공고</a><a class="privacy-link" href="${r}privacy/">개인정보처리방침</a><a class="privacy-link" href="${r}admin/">관리자</a></span></div>
+    <div class="copy"><span>© 2026 폭스러닝센터</span><span class="foot-links"><a class="privacy-link" href="${r}sitemap/">사이트맵</a><a class="privacy-link" href="${r}staff/">연구원 자료실</a><a class="privacy-link" href="${r}recruit/">채용공고</a><a class="privacy-link" href="${r}privacy/">개인정보처리방침</a><a class="privacy-link" href="${r}admin/">관리자</a></span></div>
   </div>
 </footer>
 ${file === "index.html" && config.popup && config.popup.enabled ? `
