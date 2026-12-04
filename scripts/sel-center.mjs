@@ -99,7 +99,7 @@ ${sec("01", "what", "SEL 센터란?", `
     <p class="ip-big sel-wide">FOX SEL 센터는 <b>심리평가와 상담</b>을 통해 아이의 건강한 마음 성장과 부모-자녀 관계를 지원하고, <b>사회정서학습(SEL) 프로그램</b>을 통해 아이들의 사회·정서적 역량을 키워갑니다.</p>
     <div class="sel-duo">
       <article><span class="ip-tag">연구 · 개발</span><h3>SEL 연구소</h3><p>아이들의 성장과 발달을 연구하고, 그 결과를 바탕으로 폭스러닝센터만의 교육 프로그램을 만듭니다.</p><a class="sel-link" href="${r}about/lab/sel/">SEL 연구소 보기 →</a></article>
-      <span class="sel-duo-x" aria-hidden="true">+</span>
+      <span class="sel-duo-x" aria-hidden="true">×</span>
       <article><span class="ip-tag">검사 · 상담 · 현장</span><h3>SEL 센터</h3><p>검사와 상담, 마음성장 프로그램으로 아이 한 명 한 명을 깊이 이해하고, 교육 현장에서 변화를 확인합니다.</p><a class="sel-link" href="${r}sel/programs/">검사 · 상담 프로그램 보기 →</a></article>
     </div>
     <div class="ip-row sel-row">
