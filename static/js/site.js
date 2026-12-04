@@ -633,3 +633,17 @@
     requestAnimationFrame(tick);
   });
 })();
+
+/* SEL 탐험지도: 넘겨 보기 슬라이드 (이전 · 다음 · 점) */
+(function () {
+  document.querySelectorAll("[data-slider]").forEach(function (box) {
+    var track = box.querySelector(".sel-map-track"), figs = track.querySelectorAll("figure"), dots = box.querySelectorAll(".sel-map-dots button");
+    var cur = function () { var c = track.scrollLeft + track.clientWidth / 2, best = 0, d = 1e9; figs.forEach(function (f, i) { var m = Math.abs(f.offsetLeft - track.offsetLeft + f.offsetWidth / 2 - c); if (m < d) { d = m; best = i; } }); return best; };
+    var go = function (i) { i = (i + figs.length) % figs.length; var f = figs[i]; track.scrollTo({ left: f.offsetLeft - track.offsetLeft - (track.clientWidth - f.offsetWidth) / 2, behavior: "smooth" }); };
+    var mark = function () { var i = cur(); dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); };
+    box.querySelector(".prev").addEventListener("click", function () { go(cur() - 1); });
+    box.querySelector(".next").addEventListener("click", function () { go(cur() + 1); });
+    dots.forEach(function (b, k) { b.addEventListener("click", function () { go(k); }); });
+    var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+  });
+})();
