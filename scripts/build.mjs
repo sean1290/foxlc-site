@@ -17,6 +17,7 @@ const researchers = await json("data/researchers.json");
 const instDetails = await json("data/institute-details.json");
 const { LEAFLETS } = await import("./leaflets.mjs");
 const { INSTITUTE_PAGES, simplePage } = await import("./institute-pages.mjs");
+const { SEL_PAGES } = await import("./sel-center.mjs");
 const history = await json("data/history.json");
 const columns = existsSync(path.join(ROOT, "data/columns.json")) ? await json("data/columns.json") : [];
 const mdSrc = await readFile(path.join(ROOT, "static/js/md.js"), "utf8");
@@ -133,12 +134,21 @@ ${file === "index.html" ? `<link rel="preload" as="image" href="${r}img/hero.jpg
         </ul>
       </div>
       <div class="nav-item">
+        <a class="nav-top" href="${r}sel/"${top("sel")}>SEL 센터</a>
+        <button class="sub-toggle" type="button" aria-label="SEL 센터 하위 메뉴" aria-expanded="false"></button>
+        <ul class="sub">
+          <li><a href="${r}sel/"${cur("sel/about")}>소개</a></li>
+          <li><a href="${r}sel/programs/"${cur("sel/programs")}>프로그램</a></li>
+          <li><a href="${r}sel/growx/"${cur("sel/growx")}>Grow X SEL</a></li>
+          <li><a href="${r}column/"${cur("sel/column")}>SEL 칼럼</a></li>
+        </ul>
+      </div>
+      <div class="nav-item">
         <a class="nav-top" href="${r}news/"${top("news")}>폭스 소식</a>
         <button class="sub-toggle" type="button" aria-label="폭스 소식 하위 메뉴" aria-expanded="false"></button>
         <ul class="sub">
           <li><a href="${r}news/"${cur("news/blog")}>폭스뉴스</a></li>
           <li><a href="${r}videos/"${cur("news/videos")}>폭스 소식</a></li>
-          <li><a href="${r}column/"${cur("news/column")}>SEL 칼럼</a></li>
         </ul>
       </div>
       <div class="nav-item">
@@ -470,20 +480,16 @@ const INSTITUTES = [
   { id: "health", label: "FOX HEALTH", tagline: "바른 성장을 돕는", name: "튼튼 연구소",
     desc: "스스로 건강한 생활 습관을 익히고, 올바른 성장을 통해 몸과 마음이 조화롭게 자라나도록 이끄는 연구소",
     items: ["매일 바르게 움직이는 건강한 습관 형성", "집에서도 실천하는 홈 운동 프로그램", "오감을 깨우는 즐거운 신체 활동"] },
-  { id: "id", label: "FOX ID", tagline: "검사, 상담 및 마음성장 프로그램", name: "SEL 센터", hl: true,
-    desc: "아이의 특성과 발달을 더 깊이 이해할 수 있도록 아이 상담 및 마음 성장 프로그램, 검사와 부모 상담을 진행하고 있습니다.",
-    items: ["종합심리검사 - 웩슬러, TCI/JTCI, 정서행동검사", "개별 상담 - 아동 청소년 심리상담", "부모 상담 - 부모 양육 상담", "SEL 프로그램 - 그림책, 놀이, 미술 등을 활용한 사회정서 역량 활동"],
-    note: "폭스러닝센터 SEL 연구소의 전문 연구원들과 함께 검사 해석 활동을 함께 설계합니다." },
 ];
 
 page({
   file: "about/lab/index.html", key: "about/lab", title: "연구소 소개",
-  description: "SEL·AI·언어·미술·수리·튼튼 여섯 연구소와 SEL 센터를 소개합니다.",
+  description: "SEL·AI·언어·미술·수리·튼튼 여섯 연구소를 소개합니다.",
   body: (r) => `
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">INSTITUTES</div>
   <h1>연구소 소개</h1>
-  <p>여섯 연구소와 SEL 센터가 아이의 배움과 성장을 함께 살핍니다</p>
+  <p>여섯 연구소가 아이의 배움과 성장을 함께 살핍니다</p>
 </div></div>
 <div class="page-body"><div class="wrap">
   <div class="inst-grid">
@@ -497,7 +503,7 @@ page({
     </article>`).join("\n    ")}
   </div>
 </div></div>
-<script>(function(){var h=location.hash.slice(1);if(/^(sel|ai|english|art|math|health|id)$/.test(h))location.replace(h+"/");})()</script>
+<script>(function(){var h=location.hash.slice(1);if(h==="id")location.replace("../../sel/");else if(/^(sel|ai|english|art|math|health)$/.test(h))location.replace(h+"/");})()</script>
 ${INSTITUTES.filter((x) => !INSTITUTE_PAGES[x.id]).map((x) => {
   const d = instDetails[x.id] || {};
   const photos = [{ src: `${r}img/institutes/${x.id}.jpg`, caption: `${x.name} 활동 공간` },
@@ -597,6 +603,17 @@ page({
   </div>
 </section>
 
+<section class="sec au-rdi" aria-labelledby="rdi-title">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">WHAT WE DO</div><h2 id="rdi-title">세 가지 핵심 사업</h2><p>감정을 다루는 데서 멈추지 않고, 연구하고 · 개발하고 · 현장에서 검증합니다</p></div>
+    <ol class="rdi">
+      <li><span class="rdi-no">01</span><b lang="en">RESEARCH</b><p>아이들의 성장과 발달을 연구합니다.</p></li>
+      <li><span class="rdi-no">02</span><b lang="en">DEVELOPMENT</b><p>폭스러닝센터만의 교육 프로그램을 개발합니다.</p></li>
+      <li><span class="rdi-no">03</span><b lang="en">IMPACT</b><p>교육 현장에서 변화를 확인하고 검증합니다.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="sec tl-sec" id="history" aria-labelledby="tl-title">
   <div class="wrap">
     <div class="sec-head">
@@ -645,13 +662,28 @@ page({
 });
 
 // 예전 연구소 주소(/about/institutes/…) → /about/lab/… 로 이동 (검색·공유된 링크 보존)
-for (const sub of ["", "sel/", "ai/", "math/", "english/", "id/", "art/", "health/"]) {
+for (const sub of ["", "sel/", "ai/", "math/", "english/", "art/", "health/"]) {
   page({
     file: `about/institutes/${sub}index.html`, key: "about/lab", title: "연구소 소개", noindex: true,
     body: (r) => `<link rel="canonical" href="https://foxlc.foxconnect.kr/about/lab/${sub}"><script>location.replace("${r}about/lab/${sub}" + location.hash)</script>
 <div class="page-body"><div class="wrap"><p class="rc-empty"><a href="${r}about/lab/${sub}">연구소 소개</a> 페이지로 이동합니다.</p></div></div>`,
   });
 }
+
+// SEL 센터는 연구소 소개에서 상단 메뉴 'SEL 센터'(/sel/)로 옮겼다
+for (const file of ["about/institutes/id/index.html", "about/lab/id/index.html"]) {
+  page({
+    file, key: "sel/about", title: "SEL 센터", noindex: true,
+    body: (r) => `<link rel="canonical" href="https://foxlc.foxconnect.kr/sel/"><script>location.replace("${r}sel/")</script>
+<div class="page-body"><div class="wrap"><p class="rc-empty"><a href="${r}sel/">SEL 센터</a> 페이지로 이동합니다.</p></div></div>`,
+  });
+}
+
+// ── SEL 센터 (scripts/sel-center.mjs) ─────────────────────
+Object.values(SEL_PAGES).forEach((P) => page({
+  file: P.file, key: P.key, title: P.title, description: P.description, image: P.image,
+  body: (r) => `<div class="ip ip-id ip-selc">${P.body(r, { columns: columns.length ? columns.slice(0, 3).map((c) => colCard(r, c, "h3")).join("") : "" })}</div>`,
+}));
 
 // ── 전문가 소개 (자문 · 공동 연구 교수진) ─────────────────
 const EXPERTS = [
@@ -1126,7 +1158,7 @@ page({
 // 글은 Cloudflare API(worker/)에 저장되고, 매일 빌드 때 data/columns.json 으로 받아 정식 페이지를 만든다.
 // 아직 빌드되지 않은 새 글은 column/view/?id= 화면(board.js)에서 바로 보인다.
 page({
-  file: "column/index.html", key: "news/column", title: "SEL 칼럼", board: true,
+  file: "column/index.html", key: "sel/column", title: "SEL 칼럼", board: true,
   description: "폭스러닝센터 SEL센터 전문가가 전하는 사회정서학습과 심리검사·상담 이야기.",
   body: (r) => `
 <div class="page-head"><div class="wrap">
@@ -1149,7 +1181,7 @@ page({
 columns.forEach((c, i) => {
   const newer = columns[i - 1], older = columns[i + 1];
   page({
-    file: `column/${c.id}/index.html`, key: "news/column", title: c.title, board: true, rx: true,
+    file: `column/${c.id}/index.html`, key: "sel/column", title: c.title, board: true, rx: true,
     description: mdPlain(c.body, 140), image: undefined,
     ogType: "article", jsonld: { ...articleLd(c.title, c.published, "", `column/${c.id}/`), image: [c.cover || SITE + "/img/hero.jpg"], author: { "@type": "Person", name: c.author || "폭스러닝센터" } },
     body: (r) => `
@@ -1174,13 +1206,13 @@ columns.forEach((c, i) => {
   });
 });
 page({
-  file: "column/view/index.html", key: "news/column", title: "SEL 칼럼", board: true, rx: true, noindex: true,
+  file: "column/view/index.html", key: "sel/column", title: "SEL 칼럼", board: true, rx: true, noindex: true,
   body: () => `<div class="page-body" style="padding-top:56px"><div class="wrap">
   <article class="post col-post" id="colView"><p class="rc-empty">불러오는 중입니다…</p></article>
 </div></div>`,
 });
 page({
-  file: "column/write/index.html", key: "news/column", title: "SEL 칼럼 쓰기", board: true, noindex: true,
+  file: "column/write/index.html", key: "sel/column", title: "SEL 칼럼 쓰기", board: true, noindex: true,
   body: () => `<div class="page-head"><div class="wrap"><div class="eyebrow">SEL COLUMN</div><h1>SEL 칼럼 쓰기</h1></div></div>
 <div class="page-body"><div class="wrap">
   <div id="colWrite"><p class="rc-empty">확인 중입니다…</p></div>
@@ -1350,7 +1382,8 @@ page({
     const L = (href, text, out) => `<li><a href="${out ? href : r + href}"${out ? ` ${ext} class="ext"` : ""}>${text}</a></li>`;
     const groups = [
       ["센터 소개", [L("about/", "About Us"), L("about/experts/", "전문가 소개"), L("about/lab/", "연구소 소개"), L("about/facilities/", "센터 시설"), L("about/agreements/", "교육 협약"), L("about/directions/", "오시는 길")]],
-      ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("column/", "SEL 칼럼"), L("videos/#videos", "폭스 YouTube")]],
+      ["SEL 센터", [L("sel/", "소개"), L("sel/programs/", "프로그램"), L("sel/growx/", "Grow X SEL"), L("column/", "SEL 칼럼")]],
+      ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("videos/#videos", "폭스 YouTube")]],
       ["감정체크", [L("emotion-check/", "감정체크 체험"), L("growth/", "성장관리 시스템")]],
       ["프로그램", [L(CAMP_URL, "글로벌캠프", true), L(INST_URL, "기관 체험", true)]],
       ["문의 · 안내", [L("#contact", "문의하기"), L("staff/", "연구원 자료실 (직원 전용)"), L("recruit/", "채용공고"), L("privacy/", "개인정보처리방침")]],

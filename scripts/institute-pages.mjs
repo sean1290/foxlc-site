@@ -4,7 +4,7 @@
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const sec = (no, id, title, inner, cls = "") => `
+export const sec = (no, id, title, inner, cls = "") => `
 <section class="ip-sec ${cls}" id="${id}" aria-labelledby="${id}-t">
   <div class="wrap">
     <header class="ip-sh"><span class="ip-no">${no}</span><h2 id="${id}-t">${title}</h2></header>
@@ -13,7 +13,7 @@ const sec = (no, id, title, inner, cls = "") => `
 </section>`;
 
 
-const hero = (img, alt, kicker, title, lead, sub) => `
+export const hero = (img, alt, kicker, title, lead, sub) => `
 <section class="ip-hero">
   <img class="ip-hero-img" src="${img}" alt="${alt}" fetchpriority="high">
   <div class="ip-hero-in wrap">
@@ -23,13 +23,13 @@ const hero = (img, alt, kicker, title, lead, sub) => `
     <p class="ip-sub">${sub}</p>
   </div>
 </section>`;
-const toc = (items, id) => `<nav class="ip-toc" aria-label="이 페이지 목차"><div class="wrap">
+export const toc = (items, id) => `<nav class="ip-toc" aria-label="이 페이지 목차"><div class="wrap">
   ${items.map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}<a href="#contact-inst" class="ip-toc-cta">상담 문의</a>
 </div></nav>`;
 const powers = (list) => `<ul class="ip-powers">${list.map(([img, b, t]) => `<li>${img ? `<img src="${img}" alt="">` : ""}<b>${b}</b><span>${t}</span></li>`).join("")}</ul>`;
 const strip = (list) => `<div class="ip-strip" tabindex="0" aria-label="활동 사진 (옆으로 넘겨 보기)">${list.map(([src, cap]) => `<figure><img src="${src}" alt="${esc(cap || "활동 사진")}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>
     <p class="ip-hint">마우스를 올리면 잠시 멈춰요</p>`;
-const cta = (r, name, title, items, target) => `
+export const cta = (r, name, title, items, target) => `
 <section class="ip-cta" id="contact-inst"><div class="wrap">
   <div class="ip-cta-text">
     <h2>${title}</h2>
@@ -434,43 +434,6 @@ ${cta(r, "언어 연구소", "언어 연구소에서 이렇게 자라요", ["영
     },
   },
 
-  id: {
-    name: "SEL 센터", theme: "id",
-    description: "웩슬러 지능검사, TCI·JTCI 기질검사, SEL Insight 종합심리평가와 아동·부모 상담. SEL센터장이 검사부터 결과상담까지 직접 진행하는 폭스러닝센터 SEL 센터.",
-    body: (r, gallery, x) => `
-${hero(`${r}img/institutes/id.jpg`, "SEL 센터 상담실", "FOX ID · 검사, 상담 및 마음성장 프로그램", "SEL 센터", "아이를 이해하는 것에서,<br>성장은 시작됩니다", "다양한 심리검사와 상담으로 아이의 특성과 마음을 깊이 이해하고, 강점을 발견해 건강한 성장을 돕습니다")}
-${toc([["why", "SEL 센터란"], ["power", "검사"], ["how", "진행 과정"], ["program", "상담 · 프로그램"]], "id")}
-
-${sec("01", "why", "SEL 센터란?", `
-    <div class="ip-row">
-      <div class="ip-text">
-        <p class="ip-big">아이의 특성과 발달을 더 깊이 이해할 수 있도록 <b>검사, 아동 상담, 부모 상담, 마음성장 프로그램</b>을 진행합니다.</p>
-        <p>교육학 석·박사 과정에서 쌓은 전문 지식과 병원에서의 아동 발달평가, 학교 상담 경험을 바탕으로 <mark>SEL센터장이 검사부터 결과상담까지 직접</mark> 진행합니다.</p>
-        <p>검사 결과는 SEL 연구소의 전문 연구원들과 함께 해석하고, 아이의 수업과 활동 계획으로 바로 이어집니다.</p>
-      </div>
-      <figure class="ip-photo"><img src="${r}img/facilities/12-l.jpg" alt="SEL 센터 상담실" loading="lazy"></figure>
-    </div>`)}
-
-${sec("02", "power", "심리검사", `
-    <div class="ip-cols3">
-      <article><span class="ip-tag">인지 · 학습</span><h3>웩슬러 지능검사</h3><p>다양한 인지 영역을 살펴보며 아이의 강점과 학습 특성을 이해하는 표준화 검사입니다.</p><dl><dt>유아용 K-WPPSI-IV</dt><dd>만 4세 0개월 ~ 7세 7개월 · 약 60~90분</dd><dt>아동용 K-WISC-V</dt><dd>만 6세 0개월 ~ 16세 11개월 · 약 90~120분</dd><dt>살펴보는 영역</dt><dd>언어이해 · 시공간 · 유동추론 · 작업기억 · 처리속도</dd></dl></article>
-      <article><span class="ip-tag">기질 · 성격</span><h3>TCI · JTCI 기질검사</h3><p>아이의 기질과 성격 특성을 이해하고, 아이에게 맞는 소통과 양육 방향을 찾는 검사입니다.</p><dl><dt>JTCI (아동·청소년)</dt><dd>만 3세 ~ 18세 · 약 20~30분 · 양육자 보고식</dd><dt>TCI (성인)</dt><dd>만 18세 이상 · 약 20~30분 · 자기 보고식</dd><dt>구성</dt><dd>기질 4요인 + 성격 3요인</dd></dl></article>
-      <article><span class="ip-tag">종합</span><h3>SEL Insight 종합심리평가</h3><p>인지 능력, 기질과 성격, 정서·행동 특성을 함께 살펴보고 여러 결과를 종합해 해석합니다. 한 가지 검사 결과만이 아니라 아이를 여러 측면에서 깊이 이해하는 평가입니다.</p><dl><dt>함께 보는 영역</dt><dd>인지 능력 · 기질과 성격 · 정서·행동 특성</dd></dl></article>
-    </div>`, "ip-tint")}
-
-${sec("03", "how", "검사는 이렇게 진행됩니다", `
-    <ol class="ip-flow"><li><b>검사 실시</b><span>아이에게 맞는 검사를 정해 진행합니다</span></li><li><b>결과 분석</b><span>점수와 함께 검사 중 관찰된 모습도 살펴봅니다</span></li><li><b>결과 상담</b><span>부모님과 결과를 직접 나눕니다</span></li><li><b>맞춤 지원</b><span>양육 가이드와 SEL 프로그램·수업으로 연결합니다</span></li></ol>`)}
-
-${sec("04", "program", "상담 · 마음성장 프로그램", `
-    <ul class="ip-powers ip-powers-text">
-      <li><b>아동 · 청소년 상담</b><span>아이의 마음과 고민을 전문가와 일대일로 살펴봅니다.</span></li>
-      <li><b>부모 양육 상담</b><span>검사 결과와 일상의 모습을 함께 보며 가정에서 실천할 양육 방향을 찾습니다.</span></li>
-      <li><b>SEL 마음성장 프로그램</b><span>그림책, 놀이, 미술 등을 활용해 사회정서 역량을 키웁니다.</span></li>
-      <li><b>SEL 칼럼</b><span>SEL센터장이 전하는 발달·검사·양육 이야기 <a href="${r}column/">칼럼 보기 →</a></span></li>
-    </ul>`, "ip-tint")}
-
-${cta(r, "SEL 센터", "이런 경우 상담해 보세요", ["우리 아이의 강점과 학습 특성이 궁금할 때", "예민함, 감정 조절, 친구 관계로 고민될 때", "아이에게 맞는 양육 방법을 찾고 싶을 때", "한 가지 검사로는 부족해 종합적으로 알고 싶을 때"], "유아 ~ 청소년, 부모 · 검사 및 상담은 예약제로 운영합니다")}`,
-  },
 };
 
 // 리플렛이 없는 연구소 (미술 · 튼튼): 사이트의 연구소 소개 내용으로 짧게
