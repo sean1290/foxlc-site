@@ -224,7 +224,7 @@ ${sec("02", "kits", "Grow X 대표 키트 프로그램", `
 
 ${sec("03", "cert", "Grow X SEL 인증 시스템", `
     <div class="sel-cert">
-      <ul>${[["FERPA", "Family Educational Rights and Privacy Act"], ["CSPC", "California Student Privacy Certified"], ["COPPA", "Children's Online Privacy Protection Act"]].map(([a, b]) => `<li><b>${a}</b><span lang="en">${b}</span></li>`).join("")}</ul>
+      <ul>${[["FERPA", "Family Educational Rights and Privacy Act"], ["CSPC", "California Student Privacy Certified"], ["COPPA", "Children's Online Privacy Protection Act"]].map(([a, b]) => `<li><img src="${img(r, `badge-${a.toLowerCase()}.png`)}" alt="iKeepSafe ${a} 인증 (${b})" width="300" height="300" loading="lazy"></li>`).join("")}</ul>
       <p>미국 <b>iKeepSafe</b>의 FERPA · CSPC · COPPA 인증 기반의 학생 교육 기록 및 개인정보 보호 기준을 충족한 안전한 SEL 플랫폼입니다.</p>
     </div>`)}
 
