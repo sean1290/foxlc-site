@@ -9,18 +9,18 @@ export const LEAFLETS = {
   sel: (r) => {
     const im = (f) => `${r}img/leaflet/sel/${f}`;
     const kits = [
-      ["Feeling Flowers", "Grow X SEL", "내가 느끼는 다양한 감정을 색깔과 꽃으로 나타내 나의 감정 상태를 표현할 수 있습니다."],
-      ["My Magic Breath", "Grow X SEL", "나만의 바람개비를 제작하고 호흡 훈련을 통해 스스로 감정을 안정적으로 조절하는 방법을 배웁니다."],
+      ["Feeling Flowers", "Grow-X SEL", "내가 느끼는 다양한 감정을 색깔과 꽃으로 나타내 나의 감정 상태를 표현할 수 있습니다."],
+      ["My Magic Breath", "Grow-X SEL", "나만의 바람개비를 제작하고 호흡 훈련을 통해 스스로 감정을 안정적으로 조절하는 방법을 배웁니다."],
       ["마음 인화 카메라", "네 마음을 들려줘!", "종이 카메라와 필름을 이용해 감정 변화를 나타내고 친구의 필름을 넘겨보며 친구의 생각과 입장에 공감합니다."],
       ["마음 날씨 일기 예보", "내 안의 구름과 햇살", "마음을 날씨에 비유해 아크릴판에 입체적으로 표현하고 기상캐스터가 되어 감정을 솔직하게 발표합니다."],
-      ["Calming Jar", "Grow X SEL", "시각적 안정감을 주는 칼밍자를 직접 만들고 관찰하며 복잡한 감정을 차분하게 가라앉히는 능력을 기릅니다."],
-      ["The Light in My Life", "Grow X SEL", "나에게 빛이 되어주는 존재를 떠올리며 LED 회로 카드를 제작하고 소중한 마음과 감사의 메시지를 전달합니다."],
+      ["Calming Jar", "Grow-X SEL", "시각적 안정감을 주는 칼밍자를 직접 만들고 관찰하며 복잡한 감정을 차분하게 가라앉히는 능력을 기릅니다."],
+      ["The Light in My Life", "Grow-X SEL", "나에게 빛이 되어주는 존재를 떠올리며 LED 회로 카드를 제작하고 소중한 마음과 감사의 메시지를 전달합니다."],
       ["내 마음의 보물", "너에게 전하는 감정 보물 키링", "소중한 감정을 담은 슈링클스 키링을 서로 교환하며 각자의 감정이 지닌 가치를 존중하고 마음을 나눕니다."],
       ["마음의 거울 놀이", "닮은 듯 다른 우리", "투명 필름에 친구의 얼굴 선을 그리고 겹쳐보며 서로의 다름을 인정하고, 다름이 있어 서로가 아름다운 존재임을 인식합니다."],
-      ["The Neural Web", "Grow X SEL", "실을 활용해 신경망 구조를 만들며 친구와 내가 좋아하는 것, 싫어하는 것의 공통점을 찾아 관계 속 연결과 협력의 가치를 배웁니다."],
+      ["The Neural Web", "Grow-X SEL", "실을 활용해 신경망 구조를 만들며 친구와 내가 좋아하는 것, 싫어하는 것의 공통점을 찾아 관계 속 연결과 협력의 가치를 배웁니다."],
       ["마음 꺼내기", "똑같은 상황, 안 똑같은 우리", "나무 판넬에 감정 타일을 만들며 같은 상황에서도 서로 다른 감정을 느낄 수 있음을 이해하고 각자의 마음을 편견 없이 존중하는 법을 배웁니다."],
       ["다를 수 있어", "햇살 아래 세운 마음의 성", "친구들과 만든 성벽을 연결해 성을 세우고 그림자의 색을 관찰하며 다름이 만드는 공동체의 아름다움을 경험합니다."],
-      ["The We Tree", "Grow X SEL", "나뭇잎에 자신의 강점과 메시지를 담아 공동의 나무를 완성하며 공감과 소통, 협력의 중요성을 이해합니다."],
+      ["The We Tree", "Grow-X SEL", "나뭇잎에 자신의 강점과 메시지를 담아 공동의 나무를 완성하며 공감과 소통, 협력의 중요성을 이해합니다."],
     ];
     return `
 <section class="lf-hero">
@@ -79,18 +79,18 @@ export const LEAFLETS = {
 </section>
 
 <section class="lf-sec">
-  <h3 class="lf-band">Grow X SEL 기반 융합활동을 통한 글로벌 커뮤니케이션 역량 증진 활동 예시</h3>
+  <h3 class="lf-band">Grow-X SEL 기반 융합활동을 통한 글로벌 커뮤니케이션 역량 증진 활동 예시</h3>
   <div class="lf-photos">
     <figure><img src="${im("act-weather.jpg")}" alt="마음 날씨 일기 예보 활동" loading="lazy"><figcaption>마음 날씨 일기 예보<small>내 안의 구름과 햇살</small></figcaption></figure>
-    <figure><img src="${im("act-calming.jpg")}" alt="Calming Jar 활동" loading="lazy"><figcaption>Calming Jar<small>Grow X SEL</small></figcaption></figure>
-    <figure><img src="${im("act-neural.jpg")}" alt="The Neural Web 활동" loading="lazy"><figcaption>The Neural Web<small>Grow X SEL</small></figcaption></figure>
+    <figure><img src="${im("act-calming.jpg")}" alt="Calming Jar 활동" loading="lazy"><figcaption>Calming Jar<small>Grow-X SEL</small></figcaption></figure>
+    <figure><img src="${im("act-neural.jpg")}" alt="The Neural Web 활동" loading="lazy"><figcaption>The Neural Web<small>Grow-X SEL</small></figcaption></figure>
     <figure><img src="${im("act-feelings.jpg")}" alt="마음 꺼내기 활동" loading="lazy"><figcaption>마음 꺼내기<small>똑같은 상황, 안 똑같은 우리</small></figcaption></figure>
   </div>
 </section>
 
 <section class="lf-sec">
-  <h3 class="lf-band">Grow X SEL과 함께하는 12가지 활동 키트</h3>
-  <p class="lf-lead">Grow X와 SEL연구소에서 <b>12가지 활동 키트</b>를 개발 및 제작하였습니다. 사회정서학습에서 제시하는 5가지 핵심 역량에 글로벌 커뮤니케이션 역량을 더하여 FOX SEL 프로그램을 체계화하였습니다. 실제 SEL연구소 활동 자료로 활용되고 있습니다.</p>
+  <h3 class="lf-band">Grow-X SEL과 함께하는 12가지 활동 키트</h3>
+  <p class="lf-lead">Grow-X와 SEL연구소에서 <b>12가지 활동 키트</b>를 개발 및 제작하였습니다. 사회정서학습에서 제시하는 5가지 핵심 역량에 글로벌 커뮤니케이션 역량을 더하여 FOX SEL 프로그램을 체계화하였습니다. 실제 SEL연구소 활동 자료로 활용되고 있습니다.</p>
   <ol class="lf-kits">
     ${kits.map(([name, sub, desc], i) => `<li><figure><img src="${im(`kit${String(i + 1).padStart(2, "0")}.jpg`)}" alt="${esc(name)} 활동 키트" loading="lazy"></figure><div><span class="lf-no">${i + 1}차시</span><b>${esc(name)}</b><small>${esc(sub)}</small><p>${esc(desc)}</p></div></li>`).join("\n    ")}
   </ol>
@@ -106,18 +106,18 @@ export const LEAFLETS = {
 </section>
 
 <section class="lf-sec">
-  <h3 class="lf-band">Grow X SEL</h3>
+  <h3 class="lf-band">Grow-X SEL</h3>
   <div class="lf-two">
     <div>
-      <h4 class="lf-h">Grow X란?</h4>
-      <p>Grow X는 학생들의 사회·정서적 역량을 향상시키기 위해 설계된 근거 기반의 온라인 학습 플랫폼으로 모든 학습과 건강한 성장을 위한 기반을 제공합니다. 모든 학습자가 학업 뿐만 아니라 사회적·정서적으로도 건강하게 성장할 수 있도록 SEL을 널리 확산하고 지속적으로 발전시키는 것이 우리의 사명입니다.</p>
+      <h4 class="lf-h">Grow-X란?</h4>
+      <p>Grow-X는 학생들의 사회·정서적 역량을 향상시키기 위해 설계된 근거 기반의 온라인 학습 플랫폼으로 모든 학습과 건강한 성장을 위한 기반을 제공합니다. 모든 학습자가 학업 뿐만 아니라 사회적·정서적으로도 건강하게 성장할 수 있도록 SEL을 널리 확산하고 지속적으로 발전시키는 것이 우리의 사명입니다.</p>
       <p>San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼으로 감정 체크, 자기 성찰, 맞춤형 SEL 활동을 통해 아이들의 건강한 성장과 관계 형성을 지원합니다.</p>
-      <p class="lf-small">Grow X SEL 인증 시스템은 미국 iKeepSafe의 FERPA · CSPC · COPPA 인증 기반의 학생 교육기록 및 개인정보 보호 기준을 충족한 안전한 SEL 플랫폼입니다.</p>
+      <p class="lf-small">Grow-X SEL 인증 시스템은 미국 iKeepSafe의 FERPA · CSPC · COPPA 인증 기반의 학생 교육기록 및 개인정보 보호 기준을 충족한 안전한 SEL 플랫폼입니다.</p>
     </div>
     <div>
-      <h4 class="lf-h">Grow X SEL 글로벌 교육 혁신</h4>
-      <figure class="lf-figure"><img src="${im("growx-kenya.jpg")}" alt="Grow X Education 디지털 교육 프로젝트" loading="lazy"></figure>
-      <p>교육부 산하 CEMASTEA 및 Starlink와 협력한 "Grow X Education"이 디지털 교육 프로젝트의 공식 사례로 선정되었습니다. 30개 학교, 3만 2천여 명의 학생과 1천여 명의 교사가 참여한 이 프로젝트는 Grow X의 AI 기반 SEL 플랫폼을 활용해 미래 교육의 혁신 사례로 주목받고 있습니다.</p>
+      <h4 class="lf-h">Grow-X SEL 글로벌 교육 혁신</h4>
+      <figure class="lf-figure"><img src="${im("growx-kenya.jpg")}" alt="Grow-X Education 디지털 교육 프로젝트" loading="lazy"></figure>
+      <p>교육부 산하 CEMASTEA 및 Starlink와 협력한 "Grow-X Education"이 디지털 교육 프로젝트의 공식 사례로 선정되었습니다. 30개 학교, 3만 2천여 명의 학생과 1천여 명의 교사가 참여한 이 프로젝트는 Grow-X의 AI 기반 SEL 플랫폼을 활용해 미래 교육의 혁신 사례로 주목받고 있습니다.</p>
     </div>
   </div>
   <h4 class="lf-h center">사회정서학습 역량</h4>

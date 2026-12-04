@@ -1,5 +1,5 @@
-// SEL 센터 (상단 메뉴) — /sel/ 소개 · /sel/programs/ 프로그램 · /sel/growx/ Grow X SEL (SEL 칼럼은 /column/)
-// 내용: 1027 입간판 4쪽(FOX SEL센터 · SEL 연구소 · 프로그램 소개 · Grow X SEL)과 원장님 메모(SEL 센터 페이지 수정안).
+// SEL 센터 (상단 메뉴) — /sel/ 소개 · /sel/programs/ 프로그램 · /sel/growx/ Grow-X SEL (SEL 칼럼은 /column/)
+// 내용: 1027 입간판 4쪽(FOX SEL센터 · SEL 연구소 · 프로그램 소개 · Grow-X SEL)과 원장님 메모(SEL 센터 페이지 수정안).
 // 연구소 페이지와 같은 틀(ip-*)과 색(ip-id)을 쓴다.
 import { sec, hero, toc, cta } from "./institute-pages.mjs";
 
@@ -63,7 +63,7 @@ const competencyMap = () => `<figure class="sel-cmap">
 </figure>`;
 
 // SEL 탐험지도: 입간판 4쪽을 넘겨 보는 슬라이드
-const MAP = [["map-1.jpg", "FOX SEL센터 — 검사 · 상담 프로그램"], ["map-2.jpg", "SEL 연구소 — 마음을 배우고 관계를 연습하며 함께 성장하는 곳"], ["map-3.jpg", "FOX SEL 센터 프로그램 — SEL · 미술 프로그램"], ["map-4.jpg", "Grow X SEL — 대표 키트 프로그램과 인증 시스템"]];
+const MAP = [["map-1.jpg", "FOX SEL센터 — 검사 · 상담 프로그램"], ["map-2.jpg", "SEL 연구소 — 마음을 배우고 관계를 연습하며 함께 성장하는 곳"], ["map-3.jpg", "FOX SEL 센터 프로그램 — SEL · 미술 프로그램"], ["map-4.jpg", "Grow-X SEL — 대표 키트 프로그램과 인증 시스템"]];
 const mapSlider = (r) => `<div class="sel-map" data-slider>
   <div class="sel-map-track" tabindex="0" aria-label="SEL 탐험지도 (옆으로 넘겨 보기)">
     ${MAP.map(([f, cap], i) => `<figure><a href="${img(r, f)}" target="_blank" rel="noopener" aria-label="${esc(cap)} 크게 보기"><img src="${img(r, f)}" alt="${esc(cap)}" loading="${i ? "lazy" : "eager"}" width="1100" height="1546"></a><figcaption><b>${i + 1} / ${MAP.length}</b> ${esc(cap)}</figcaption></figure>`).join("")}
@@ -115,7 +115,7 @@ ${sec("02", "competency", "FOX SEL 역량", `
     ${competencyMap()}`, "ip-tint")}
 
 ${sec("03", "map", "SEL 탐험지도", `
-    <p class="ip-intro">폭스러닝센터 입구의 <b>SEL 탐험지도</b>입니다. 옆으로 넘겨 SEL 센터, SEL 연구소, 프로그램, Grow X SEL을 차례로 둘러보세요. 그림을 누르면 크게 볼 수 있습니다.</p>
+    <p class="ip-intro">폭스러닝센터 입구의 <b>SEL 탐험지도</b>입니다. 옆으로 넘겨 SEL 센터, SEL 연구소, 프로그램, Grow-X SEL을 차례로 둘러보세요. 그림을 누르면 크게 볼 수 있습니다.</p>
     ${mapSlider(r)}`)}
 
 ${sec("04", "research", "연구 프로그램", `
@@ -124,9 +124,9 @@ ${sec("04", "research", "연구 프로그램", `
       <article class="sel-prog">
         <div class="sel-prog-pics sel-pics-6">${GROWX_KITS.map(([f, n]) => `<img src="${img(r, f)}" alt="${esc(n)} 키트" loading="lazy">`).join("")}</div>
         <span class="ip-tag">공동 개발 키트</span>
-        <h3>Grow X SEL</h3>
+        <h3>Grow-X SEL</h3>
         <p>San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼과 키트입니다. 만들기와 놀이, 감정 나누기 활동으로 구성됩니다.</p>
-        <a class="sel-link" href="${r}sel/growx/">Grow X 키트 6가지 보기 →</a>
+        <a class="sel-link" href="${r}sel/growx/">Grow-X 키트 6가지 보기 →</a>
       </article>
       <article class="sel-prog">
         <div class="sel-prog-pics">${["kit-castle.jpg", "kit-frames.jpg"].map((f) => `<img src="${img(r, f)}" alt="FOX SEL 자체 개발 키트로 만든 작품" loading="lazy">`).join("")}</div>
@@ -143,7 +143,7 @@ ${selCta(r)}`,
   // ── 프로그램 ──
   programs: {
     file: "sel/programs/index.html", key: "sel/programs", title: "SEL 센터 프로그램",
-    description: "SEL Insight 종합심리검사, SEL Profile 인지·학습 프로파일, SEL Harmony 부모·자녀 기질검사, SEL Together 부모양육상담, SEL Grow 마음성장 프로그램과 SEL 연구소의 Grow X · FOX SEL · 미술 프로그램을 소개합니다.",
+    description: "SEL Insight 종합심리검사, SEL Profile 인지·학습 프로파일, SEL Harmony 부모·자녀 기질검사, SEL Together 부모양육상담, SEL Grow 마음성장 프로그램과 SEL 연구소의 Grow-X · FOX SEL · 미술 프로그램을 소개합니다.",
     image: "img/sel/map-3.jpg",
     body: (r) => `
 ${hero(`${r}img/facilities/12-l.jpg`, "SEL 센터 검사 · 상담실", "FOX SEL CENTER · PROGRAMS", "프로그램", "아이와 가정에 맞는<br>프로그램을 골라 보세요", "심리평가와 상담을 통해 아이의 건강한 마음 성장과 부모-자녀 관계를 지원하고, 사회정서학습(SEL) 프로그램을 통해 아이들의 사회·정서적 역량을 키워갑니다.")}
@@ -165,10 +165,10 @@ ${sec("03", "lab", "SEL 연구소 프로그램", `
     <div class="sel-two">
       <article class="sel-prog">
         <div class="sel-prog-pics sel-pics-6">${GROWX_KITS.map(([f, n]) => `<img src="${img(r, f)}" alt="${esc(n)} 키트" loading="lazy">`).join("")}</div>
-        <span class="ip-tag">Grow X 프로그램</span>
-        <h3>Grow X SEL</h3>
+        <span class="ip-tag">Grow-X 프로그램</span>
+        <h3>Grow-X SEL</h3>
         <p>San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼입니다. 각 키트는 만들기와 놀이, 감정 나누기 활동으로 구성되며 <b>회기당 90분</b> 동안 진행됩니다.</p>
-        <a class="sel-link" href="${r}sel/growx/">Grow X 키트 6가지 보기 →</a>
+        <a class="sel-link" href="${r}sel/growx/">Grow-X 키트 6가지 보기 →</a>
       </article>
       <article class="sel-prog">
         <div class="sel-prog-pics">${["kit-castle.jpg", "kit-frames.jpg"].map((f) => `<img src="${img(r, f)}" alt="실제 SEL 연구소 활동 자료" loading="lazy">`).join("")}</div>
@@ -198,31 +198,31 @@ ${sec("04", "art", "미술 프로그램", `
 ${selCta(r)}`,
   },
 
-  // ── Grow X SEL ──
+  // ── Grow-X SEL ──
   growx: {
-    file: "sel/growx/index.html", key: "sel/growx", title: "Grow X SEL",
-    description: "Grow X SEL은 San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼입니다. 대표 키트 6가지와 인증 시스템을 소개합니다.",
+    file: "sel/growx/index.html", key: "sel/growx", title: "Grow-X SEL",
+    description: "Grow-X SEL은 San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼입니다. 대표 키트 6가지와 인증 시스템을 소개합니다.",
     image: "img/sel/map-4.jpg",
     body: (r) => `
-${hero(`${r}img/leaflet/sel/hero.jpg`, "SEL 활동을 하는 아이들", "GROW X SEL", "Grow X SEL", "연구 기반<br>사회정서학습(SEL) 플랫폼", "San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발했습니다.")}
-${toc([["about", "Grow X 란?"], ["kits", "대표 키트"], ["cert", "인증 시스템"]])}
+${hero(`${r}img/leaflet/sel/hero.jpg`, "SEL 활동을 하는 아이들", "GROW-X SEL", "Grow-X SEL", "연구 기반<br>사회정서학습(SEL) 플랫폼", "San Francisco State University 심리학 연구진과 FOX Connect가 공동 개발했습니다.")}
+${toc([["about", "Grow-X 란?"], ["kits", "대표 키트"], ["cert", "인증 시스템"]])}
 
-${sec("01", "about", "Grow X 란?", `
+${sec("01", "about", "Grow-X 란?", `
     <div class="ip-row">
       <div class="ip-text">
-        <p class="ip-big">Grow X SEL은 <b>San Francisco State University 심리학 연구진</b>과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼입니다.</p>
+        <p class="ip-big">Grow-X SEL은 <b>San Francisco State University 심리학 연구진</b>과 FOX Connect가 공동 개발한 연구 기반 사회정서학습(SEL) 플랫폼입니다.</p>
         <p>감정 체크, 자기 성찰, 맞춤형 SEL 활동을 통해 자신의 감정을 이해하고 건강하게 표현하며, 스스로 마음을 조절하고 다른 사람과 긍정적인 관계를 형성할 수 있도록 지원합니다.</p>
-        <a class="sel-link" href="https://www.growxeducation.com/sel" target="_blank" rel="noopener">Grow X Education 사이트 ↗</a>
+        <a class="sel-link" href="https://www.growxeducation.com/sel" target="_blank" rel="noopener">Grow-X Education 사이트 ↗</a>
       </div>
-      <figure class="ip-photo ip-screens"><img src="${r}img/leaflet/sel/growx-app.jpg" alt="Grow X 감정 체크 화면" loading="lazy"><img src="${r}img/leaflet/sel/report.jpg" alt="Grow X 성장 리포트 화면" loading="lazy"></figure>
+      <figure class="ip-photo ip-screens"><img src="${r}img/leaflet/sel/growx-app.jpg" alt="Grow-X 감정 체크 화면" loading="lazy"><img src="${r}img/leaflet/sel/report.jpg" alt="Grow-X 성장 리포트 화면" loading="lazy"></figure>
     </div>`)}
 
-${sec("02", "kits", "Grow X 대표 키트 프로그램", `
+${sec("02", "kits", "Grow-X 대표 키트 프로그램", `
     <p class="ip-intro">다양한 사회정서 주제에 맞춘 새로운 SEL 키트를 지속적으로 개발하고 있습니다. 각 키트는 만들기와 놀이, 감정 나누기 활동으로 구성되며 <b>회기당 90분</b> 동안 진행됩니다.</p>
     <div class="sel-kits">${GROWX_KITS.map((k) => kitCard(r, k)).join("")}</div>
-    <p class="sel-banner">Grow X의 배움은 계속 확장됩니다. 건강한 마음 성장을 위한 새로운 SEL 키트가 다양한 주제로 계속 추가됩니다.</p>`, "ip-tint")}
+    <p class="sel-banner">Grow-X의 배움은 계속 확장됩니다. 건강한 마음 성장을 위한 새로운 SEL 키트가 다양한 주제로 계속 추가됩니다.</p>`, "ip-tint")}
 
-${sec("03", "cert", "Grow X SEL 인증 시스템", `
+${sec("03", "cert", "Grow-X SEL 인증 시스템", `
     <div class="sel-cert">
       <ul>${[["FERPA", "Family Educational Rights and Privacy Act"], ["CSPC", "California Student Privacy Certified"], ["COPPA", "Children's Online Privacy Protection Act"]].map(([a, b]) => `<li><img src="${img(r, `badge-${a.toLowerCase()}.png`)}" alt="iKeepSafe ${a} 인증 (${b})" width="300" height="300" loading="lazy"></li>`).join("")}</ul>
       <p>미국 <b>iKeepSafe</b>의 FERPA · CSPC · COPPA 인증 기반의 학생 교육 기록 및 개인정보 보호 기준을 충족한 안전한 SEL 플랫폼입니다.</p>

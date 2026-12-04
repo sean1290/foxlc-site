@@ -46,7 +46,7 @@ export const cta = (r, name, title, items, target) => `
 export const INSTITUTE_PAGES = {
   sel: {
     name: "SEL 연구소", en: "FOX SEL", theme: "sel",
-    description: "나다움, 너다움, 우리다움으로 성장하는 아이들. 사회정서학습(SEL) 기반 감정 표현·공감·관계 활동과 Grow X SEL 12가지 활동 키트로 수업하는 폭스러닝센터 SEL 연구소.",
+    description: "나다움, 너다움, 우리다움으로 성장하는 아이들. 사회정서학습(SEL) 기반 감정 표현·공감·관계 활동과 Grow-X SEL 12가지 활동 키트로 수업하는 폭스러닝센터 SEL 연구소.",
     body: (r, gallery) => {
       const im = (f) => `${r}img/leaflet/sel/${f}`;
       const kits = [
@@ -75,7 +75,7 @@ export const INSTITUTE_PAGES = {
 </section>
 
 <nav class="ip-toc" aria-label="이 페이지 목차"><div class="wrap">
-  <a href="#why">왜 SEL</a><a href="#power">자라는 힘</a><a href="#how">수업 방식</a><a href="#program">프로그램</a><a href="#gallery">활동 모습</a><a href="#growx">Grow X SEL</a><a href="#contact-sel" class="ip-toc-cta">상담 문의</a>
+  <a href="#why">왜 SEL</a><a href="#power">자라는 힘</a><a href="#how">수업 방식</a><a href="#program">프로그램</a><a href="#gallery">활동 모습</a><a href="#growx">Grow-X SEL</a><a href="#contact-sel" class="ip-toc-cta">상담 문의</a>
 </div></nav>
 
 ${sec("01", "why", "왜 SEL일까요?", `
@@ -122,7 +122,7 @@ ${sec("03", "how", "수업은 이렇게 진행됩니다", `
     </div>`)}
 
 ${sec("04", "program", "프로그램 · 12가지 활동 키트", `
-    <p class="ip-intro">Grow X와 SEL 연구소가 함께 <b>12가지 활동 키트</b>를 개발·제작했습니다. 사회정서학습의 5가지 핵심 역량에 글로벌 커뮤니케이션 역량을 더해 FOX SEL 프로그램을 체계화했고, 실제 수업 자료로 쓰고 있습니다.</p>
+    <p class="ip-intro">Grow-X와 SEL 연구소가 함께 <b>12가지 활동 키트</b>를 개발·제작했습니다. 사회정서학습의 5가지 핵심 역량에 글로벌 커뮤니케이션 역량을 더해 FOX SEL 프로그램을 체계화했고, 실제 수업 자료로 쓰고 있습니다.</p>
     <ol class="ip-kits">
       ${kits.map(([n, d, tag], i) => `<li><img src="${im(`kit${String(i + 1).padStart(2, "0")}.jpg`)}" alt="${esc(n)} 활동 키트" loading="lazy"><div><span class="ip-kno">${String(i + 1).padStart(2, "0")}</span><b>${esc(n)}</b><em>${esc(tag)}</em><p>${esc(d)}</p></div></li>`).join("\n      ")}
     </ol>
@@ -138,15 +138,15 @@ ${sec("05", "gallery", "활동 모습", `
     </div>
     <p class="ip-hint">마우스를 올리면 잠시 멈춰요</p>`)}
 
-${sec("06", "growx", "Grow X SEL과 함께합니다", `
+${sec("06", "growx", "Grow-X SEL과 함께합니다", `
     <div class="ip-row">
       <div class="ip-text">
         <p class="ip-big"><b>San Francisco State University</b> 심리학 연구진과 FOX Connect가 공동 개발한 연구 기반 SEL 플랫폼입니다.</p>
         <p>감정 체크, 자기 성찰, 맞춤형 SEL 활동으로 아이들의 건강한 성장과 관계 형성을 돕습니다. 미국 iKeepSafe의 FERPA · CSPC · COPPA 인증 기준을 충족해 학생 교육기록과 개인정보를 안전하게 보호합니다.</p>
-        <p>교육부 산하 CEMASTEA 및 Starlink와 협력한 Grow X Education은 <b>30개 학교, 학생 3만 2천여 명, 교사 1천여 명</b>이 참여한 디지털 교육 프로젝트의 공식 사례로 선정되었습니다.</p>
+        <p>교육부 산하 CEMASTEA 및 Starlink와 협력한 Grow-X Education은 <b>30개 학교, 학생 3만 2천여 명, 교사 1천여 명</b>이 참여한 디지털 교육 프로젝트의 공식 사례로 선정되었습니다.</p>
         <ul class="ip-chips"><li>자기인식</li><li>자기관리</li><li>대인관계</li><li>사회적 인식</li><li>책임 있는 의사결정</li><li class="plus">+ English 글로벌 커뮤니케이션</li></ul>
       </div>
-      <figure class="ip-photo"><img src="${im("growx-kenya.jpg")}" alt="Grow X Education 디지털 교육 프로젝트" loading="lazy"></figure>
+      <figure class="ip-photo"><img src="${im("growx-kenya.jpg")}" alt="Grow-X Education 디지털 교육 프로젝트" loading="lazy"></figure>
     </div>`, "ip-tint")}
 
 <section class="ip-cta" id="contact-sel"><div class="wrap">

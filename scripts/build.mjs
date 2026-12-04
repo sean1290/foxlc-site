@@ -139,7 +139,7 @@ ${file === "index.html" ? `<link rel="preload" as="image" href="${r}img/hero.jpg
         <ul class="sub">
           <li><a href="${r}sel/"${cur("sel/about")}>소개</a></li>
           <li><a href="${r}sel/programs/"${cur("sel/programs")}>프로그램</a></li>
-          <li><a href="${r}sel/growx/"${cur("sel/growx")}>Grow X SEL</a></li>
+          <li><a href="${r}sel/growx/"${cur("sel/growx")}>Grow-X SEL</a></li>
           <li><a href="${r}column/"${cur("sel/column")}>SEL 칼럼</a></li>
         </ul>
       </div>
@@ -196,7 +196,7 @@ ${body(r)}
     <nav class="family" aria-label="패밀리 사이트">
       <h3>FAMILY SITE</h3>
       <a href="https://foxconnect.kr/index.do" ${ext}>FOX CONNECT</a>
-      <a href="https://www.growxeducation.com/sel" ${ext}>Grow X Education</a>
+      <a href="https://www.growxeducation.com/sel" ${ext}>Grow-X Education</a>
     </nav>
     <div class="copy"><span>© 2026 폭스러닝센터</span><span class="foot-links"><a class="privacy-link" href="${r}sitemap/">사이트맵</a><a class="privacy-link" href="${r}staff/">연구원 자료실</a><a class="privacy-link" href="${r}recruit/">채용공고</a><a class="privacy-link" href="${r}privacy/">개인정보처리방침</a><a class="privacy-link" href="${r}admin/">관리자</a></span></div>
   </div>
@@ -253,7 +253,7 @@ const PARTNERS_PUBLIC = [
   ["keris", "한국교육학술정보원(KERIS)"], ["bnue", "부산교육대학교"],
 ];
 const PARTNERS_ENTERPRISE = [
-  ["starlink", "Starlink"], ["growx", "Grow X Education"], ["learning-upgrade", "Learning Upgrade"], ["dx-edu-data", "DX교육데이터협회"],
+  ["starlink", "Starlink"], ["growx", "Grow-X Education"], ["learning-upgrade", "Learning Upgrade"], ["dx-edu-data", "DX교육데이터협회"],
   ["hancom", "한글과컴퓨터"], ["cj-olivenetworks", "CJ올리브네트웍스"], ["uniwide", "유니와이드"], ["eduwill", "에듀윌"],
   ["acryl", "아크릴"], ["neoleap", "네오리프"], ["cnplus", "씨엔플러스"], ["kg-eduone", "KG에듀원"],
   ["sungsan-cns", "(주)성산씨엔에스"], ["jinsung-lnl", "(주)진성엘엔엘"],
@@ -689,8 +689,8 @@ Object.values(SEL_PAGES).forEach((P) => page({
 const EXPERTS = [
   // [사진, 이름, 소속(슬라이드), 소개서 11쪽 1줄, 소개서 11쪽 2줄]
   ["paik", "Jae H. Paik", "미국 샌프란시스코 주립대학교", "샌프란시스코 주립대", "심리학 교수·SEL 연구"],
-  ["rodriguez", "Rita Rodriguez", "미국 샌프란시스코 주립대학교", "Grow X 프로그램 개발", "학교심리·SEL 교육"],
-  ["himelfarb", "Igor Himelfarb", "미국 링컨대학교", "Grow X 교육측정 총괄", "교육통계·데이터 분석"],
+  ["rodriguez", "Rita Rodriguez", "미국 샌프란시스코 주립대학교", "Grow-X 프로그램 개발", "학교심리·SEL 교육"],
+  ["himelfarb", "Igor Himelfarb", "미국 링컨대학교", "Grow-X 교육측정 총괄", "교육통계·데이터 분석"],
   ["duh", "Shinchieh (CJ) Duh", "미국 산호세 주립대학교", "산호세 주립대 심리학", "프로그램 운영·평가"],
 ];
 page({
@@ -730,8 +730,8 @@ page({
   <div class="global-grid">
     <article class="ex-card"><img src="${r}img/global/stoneranch-camp.jpg" alt="스톤랜치 초등학교 학생들과 함께한 글로벌캠프 활동" loading="lazy"><div class="ex-body"><h3>스톤랜치 초등학교 · 글로벌캠프</h3><p>학생들이 만나 함께 활동하는 교류</p></div></article>
     <article class="ex-card"><img class="doc" src="${r}img/global/mou.jpg" alt="SFSU, 스톤랜치 초등학교와 맺은 협약서" loading="lazy"><div class="ex-body"><h3>SFSU · 스톤랜치 초등학교 협약</h3><p>왼쪽: SFSU | 오른쪽: 스톤랜치 초등학교</p></div></article>
-    <article class="ex-card"><img src="${r}img/global/meducation.jpg" alt="mEducation Alliance Symposium 2025 현장 사진" loading="lazy"><div class="ex-body"><h3 lang="en">mEducation Alliance Symposium</h3><p>SEL을 연구 수준에서 실제 현장 적용까지 연결하는 글로벌 혁신 모델로서의 Grow X SEL 플랫폼 홍보</p></div></article>
-    <article class="ex-card"><img src="${r}img/global/edtech-week.jpg" alt="EdTech Week 2025 현장 사진" loading="lazy"><div class="ex-body"><h3 lang="en">EdTech Week</h3><p>Grow X SEL 플랫폼 및 레슨키트홍보글로벌 네트워킹을 통해 시장 인사이트 확보와 해외 확산 전략 기반 마련</p></div></article>
+    <article class="ex-card"><img src="${r}img/global/meducation.jpg" alt="mEducation Alliance Symposium 2025 현장 사진" loading="lazy"><div class="ex-body"><h3 lang="en">mEducation Alliance Symposium</h3><p>SEL을 연구 수준에서 실제 현장 적용까지 연결하는 글로벌 혁신 모델로서의 Grow-X SEL 플랫폼 홍보</p></div></article>
+    <article class="ex-card"><img src="${r}img/global/edtech-week.jpg" alt="EdTech Week 2025 현장 사진" loading="lazy"><div class="ex-body"><h3 lang="en">EdTech Week</h3><p>Grow-X SEL 플랫폼 및 레슨키트홍보글로벌 네트워킹을 통해 시장 인사이트 확보와 해외 확산 전략 기반 마련</p></div></article>
   </div>
 </div></section>`,
 });
@@ -1382,7 +1382,7 @@ page({
     const L = (href, text, out) => `<li><a href="${out ? href : r + href}"${out ? ` ${ext} class="ext"` : ""}>${text}</a></li>`;
     const groups = [
       ["센터 소개", [L("about/", "About Us"), L("about/experts/", "전문가 소개"), L("about/lab/", "연구소 소개"), L("about/facilities/", "센터 시설"), L("about/agreements/", "교육 협약"), L("about/directions/", "오시는 길")]],
-      ["SEL 센터", [L("sel/", "소개"), L("sel/programs/", "프로그램"), L("sel/growx/", "Grow X SEL"), L("column/", "SEL 칼럼")]],
+      ["SEL 센터", [L("sel/", "소개"), L("sel/programs/", "프로그램"), L("sel/growx/", "Grow-X SEL"), L("column/", "SEL 칼럼")]],
       ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("videos/#videos", "폭스 YouTube")]],
       ["감정체크", [L("emotion-check/", "감정체크 체험"), L("growth/", "성장관리 시스템")]],
       ["프로그램", [L(CAMP_URL, "글로벌캠프", true), L(INST_URL, "기관 체험", true)]],
