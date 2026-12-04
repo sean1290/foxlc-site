@@ -22,7 +22,9 @@
 //            DELETE /api/admin/members/:id 회원 삭제 (관리자)
 //  폭스뉴스  GET  /api/news/:num           본문 (승인된 학부모 · 관리자)
 //            GET  /api/news/:num/photo/:i  사진 (승인된 학부모 · 관리자)
+//            GET  /api/news/:num/img/:i    상세 API 로 받은 본문 사진 (승인된 학부모 · 관리자)
 //            POST /api/news/sync?page=N    news.foxconnect.kr 에서 본문·사진 가져오기 (매일 사이트 빌드 때 호출)
+//            (FOXNEWS_API_KEY 비밀값이 있으면 상세 API 로 본문 HTML 과 본문 사진 전체를 가져온다)
 //  좋아요·댓글 (kind = news | column | notice, id = 글 번호)
 //            GET  /api/rx/:kind/:id        좋아요 수 · 내가 눌렀는지 · 댓글 목록 (폭스뉴스는 회원만)
 //            POST /api/rx/:kind/:id/like   좋아요 누르기/취소 (승인된 회원 · 관리자)
@@ -188,9 +190,10 @@ async function syncNewsPage(env, page) {
          after_json = excluded.after_json, atch = excluded.atch, synced_at = datetime('now')`
     ).bind(it.num, it.newsId, it.title, it.date, it.before, JSON.stringify(it.after), it.atch).run();
   }
+  const nums = items.map((x) => x.num);
+  if (env.FOXNEWS_API_KEY) return syncNewsDetails(env, page, items, nums);
   // 사진: 아직 받지 않은 글만, 한 번에 NEWS_PHOTO_BUDGET 장까지
   let budget = NEWS_PHOTO_BUDGET;
-  const nums = items.map((x) => x.num);
   const pending = nums.length ? (await env.DB.prepare(
     `SELECT num, atch FROM news_posts WHERE photos_done = 0 AND num IN (${nums.map(() => "?").join(",")}) ORDER BY num DESC`
   ).bind(...nums).all()).results : [];
@@ -220,6 +223,200 @@ async function syncNewsPage(env, page) {
   ).bind(...nums).first()).n : 0;
   return { page, items: items.length, more: left > 0, oldest: items.length ? Math.min(...nums) : null };
 }
+// ── 폭스뉴스 상세 API ──
+// 문서: FOX CONNECT 제공 「뉴스 상세 조회 API」. 키는 서버 비밀값(FOXNEWS_API_KEY)에만 두고, 폭스뉴스 주소로만 보낸다.
+const NEWS_API_HOST = "news.foxconnect.kr";
+const NEWS_IMG_BUDGET = 24;          // 한 번 호출에 받는 사진 수 (나머지는 다음 호출에서 이어 받는다)
+const NEWS_IMG_MAX = 15 * 1048576;   // 이보다 큰 원본은 건너뛴다
+const NEWS_IMG_PART = 1500000;       // D1 한 칸 한도 아래로 나눠 저장
+const NEWS_IMG_SHRINK = 400 * 1024;  // 이보다 크면 (가능할 때) 가로 1600px 로 줄여 저장
+const IMG_PH = "foxlc-img:";         // 저장된 본문의 사진 자리 표시 (브라우저가 /img/:i 로 바꿔 보여 준다)
+
+function newsApiHeaders(env, extra) {
+  return { "X-Api-Key": env.FOXNEWS_API_KEY, Accept: "application/json", "User-Agent": UA, ...(extra || {}) };
+}
+// 원본 주소: 기본은 폭스뉴스. (로컬 시험 때만 FOXNEWS_API_ORIGIN 으로 바꾼다)
+const newsOrigin = (env) => env.FOXNEWS_API_ORIGIN || "https://" + NEWS_API_HOST;
+const isNewsApiUrl = (env, u) => { try { const x = new URL(u); return x.origin === newsOrigin(env) && x.pathname.startsWith("/api/news/"); } catch { return false; } };
+
+async function fetchNewsImage(env, img) {
+  if (img.data) {   // 본문에 직접 들어 있던 data: 이미지
+    const m = /^data:(image\/(?:png|jpeg|gif|webp|bmp));base64,([A-Za-z0-9+/=\s]+)$/i.exec(img.url);
+    if (!m) return null;
+    const bin = atob(m[2].replace(/\s+/g, ""));
+    const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return { mime: m[1].toLowerCase(), buf: u8.buffer };
+  }
+  let x; try { x = new URL(img.url); } catch { return null; }
+  if (x.protocol !== "https:" && x.protocol !== "http:") return null;
+  // 키는 폭스뉴스 이미지 다운로드 API 주소에만 보낸다 (외부 사이트로 키가 새지 않도록)
+  const withKey = img.requiresApiKey === true && isNewsApiUrl(env, img.url);
+  const r = await fetch(img.url, { headers: withKey ? { "X-Api-Key": env.FOXNEWS_API_KEY, "User-Agent": UA } : { "User-Agent": UA }, redirect: withKey ? "manual" : "follow" });
+  if (!r.ok) return null;
+  const mime = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (!/^image\/(jpeg|png|gif|webp|bmp)$/.test(mime)) return null;
+  const len = Number(r.headers.get("content-length") || 0);
+  if (len > NEWS_IMG_MAX) return null;
+  const buf = await r.arrayBuffer();
+  if (!buf.byteLength || buf.byteLength > NEWS_IMG_MAX || (len && buf.byteLength !== len)) return null;
+  return { mime, buf };
+}
+async function shrinkImage(env, got) {
+  if (!env.IMAGES || got.buf.byteLength <= NEWS_IMG_SHRINK || got.mime === "image/gif") return got;
+  try {
+    const out = await env.IMAGES.input(new Response(got.buf).body).transform({ width: 1600, fit: "scale-down" }).output({ format: "image/jpeg", quality: 82 });
+    const buf = await out.response().arrayBuffer();
+    if (buf.byteLength && buf.byteLength < got.buf.byteLength) return { mime: "image/jpeg", buf };
+  } catch (e) { console.log("image shrink skipped", String(e && e.message || e)); }
+  return got;
+}
+async function storeNewsImage(env, num, idx, got) {
+  const stmts = [env.DB.prepare("DELETE FROM news_imgs WHERE num = ? AND idx = ?").bind(num, idx)];
+  for (let off = 0, part = 0; off < got.buf.byteLength; off += NEWS_IMG_PART, part++)
+    stmts.push(env.DB.prepare("INSERT INTO news_imgs (num, idx, part, mime, data) VALUES (?, ?, ?, ?, ?)").bind(num, idx, part, got.mime, got.buf.slice(off, off + NEWS_IMG_PART)));
+  await env.DB.batch(stmts);
+}
+
+// 본문 HTML 정리: 허용한 태그·속성만 남기고, 사진 주소는 저장한 사진 자리 표시로 바꾼다.
+const H_DROP = new Set("script style noscript object embed applet form input button textarea select option svg math template link meta base frame frameset head title video audio source track canvas dialog".split(" "));
+const H_KEEP = {
+  p: [], br: [], span: [], div: [], strong: [], b: [], em: [], i: [], u: [], s: [], strike: [], del: [], ins: [], sub: [], sup: [], small: [], mark: [],
+  h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], ul: [], ol: ["start"], li: [], blockquote: [], pre: [], code: [], hr: [], figure: [], figcaption: [],
+  table: [], thead: [], tbody: [], tfoot: [], tr: [], th: ["colspan", "rowspan"], td: ["colspan", "rowspan"], caption: [], colgroup: [], col: ["span"],
+  a: ["href"], img: ["src", "alt"], iframe: ["src"],
+};
+const H_STYLE = new Set(["text-align", "color", "background-color", "font-weight", "font-style", "text-decoration"]);
+function cleanStyle(v) {
+  return String(v || "").split(";").map((d) => {
+    const i = d.indexOf(":"); if (i < 0) return "";
+    const k = d.slice(0, i).trim().toLowerCase(), val = d.slice(i + 1).trim();
+    return H_STYLE.has(k) && /^[#a-z0-9(),.%\s-]{1,60}$/i.test(val) && !/url|expression|var\(/i.test(val) ? `${k}:${val}` : "";
+  }).filter(Boolean).join(";");
+}
+const unAmp = (v) => String(v || "").replace(/&amp;/g, "&");
+function youtubeEmbed(src) {
+  let x; try { x = new URL(src, "https://" + NEWS_API_HOST); } catch { return ""; }
+  const h = x.hostname.replace(/^www\./, "");
+  if ((h === "youtube.com" || h === "youtube-nocookie.com") && /^\/embed\/[\w-]{6,20}$/.test(x.pathname)) return "https://www.youtube-nocookie.com" + x.pathname;
+  if (h === "player.vimeo.com" && /^\/video\/\d+$/.test(x.pathname)) return "https://player.vimeo.com" + x.pathname;
+  return "";
+}
+async function sanitizeNewsHtml(html, srcToIdx) {
+  const keep = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (H_DROP.has(tag)) { el.remove(); return; }
+    if (tag === "iframe") {
+      const src = el.getAttribute("src") || "";
+      const yt = youtubeEmbed(unAmp(src));
+      if (yt) { el.replace(`<div class="mb-embed"><iframe src="${yt}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="동영상"></iframe></div>`, { html: true }); return; }
+      if (/\/embed\/fms\/embedVideo\.do/.test(src)) { el.replace(`<p class="mb-video-note">동영상은 폭스뉴스 원문에서 볼 수 있습니다.</p>`, { html: true }); return; }
+      el.remove(); return;
+    }
+    const allowed = H_KEEP[tag];
+    if (!allowed) { el.removeAndKeepContent(); return; }
+    const attrs = [...el.attributes];
+    let style = "";
+    for (const [name, value] of attrs) {
+      const n = name.toLowerCase();
+      if (n === "style") style = cleanStyle(value);
+      if (!allowed.includes(n)) el.removeAttribute(name);
+    }
+    if (style) el.setAttribute("style", style);
+    if (tag === "img") {
+      const src = el.getAttribute("src") || "";
+      const idx = srcToIdx.has(src) ? srcToIdx.get(src) : srcToIdx.get(unAmp(src));
+      if (idx === undefined) { el.remove(); return; }
+      el.setAttribute("src", IMG_PH + idx);
+      el.setAttribute("loading", "lazy");
+    }
+    if (tag === "a") {
+      const href = unAmp(el.getAttribute("href") || "").trim();
+      if (/^https?:\/\//i.test(href)) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
+      else if (!/^(#|mailto:)/i.test(href)) el.removeAttribute("href");
+    }
+  };
+  const res = new HTMLRewriter()
+    .on("*", { element: keep })
+    .onDocument({ comments(c) { c.remove(); }, doctype() {} })
+    .transform(new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+  return (await res.text()).trim();
+}
+
+// 글 하나: 상세 → 사진(남은 것만) → 본문 정리 · 저장. 반환: 쓴 외부 요청 수, 아직 남았는지
+async function syncNewsDetail(env, post, budget) {
+  const headers = newsApiHeaders(env, post.detail_state === 1 && post.detail_lm ? { "If-Modified-Since": post.detail_lm } : null);
+  const r = await fetch(`${newsOrigin(env)}/api/news/${encodeURIComponent(post.news_id)}`, { headers, redirect: "manual" });
+  let used = 1;
+  if (r.status === 304) return { used, pending: false };
+  if (r.status === 404) {
+    await env.DB.prepare("UPDATE news_posts SET detail_state = 2 WHERE num = ?").bind(post.num).run();
+    return { used, pending: false };
+  }
+  if (!r.ok) { console.log("news detail", post.num, r.status); return { used, pending: false, error: r.status }; }
+  const d = await r.json();
+  const news = d && d.success && d.data && d.data.news;
+  if (!news || typeof news.contentHtml !== "string") return { used, pending: false, error: "format" };
+  const lm = r.headers.get("last-modified") || "";
+  // 원본이 고쳐졌으면 사진을 처음부터 다시 받는다
+  if (post.detail_lm && lm && lm !== post.detail_lm) await env.DB.prepare("DELETE FROM news_imgs WHERE num = ?").bind(post.num).run();
+  if (lm !== post.detail_lm) await env.DB.prepare("UPDATE news_posts SET detail_lm = ?, detail_state = 0 WHERE num = ?").bind(lm, post.num).run();
+
+  const list = (Array.isArray(news.images) ? news.images : []).filter((x) => x && typeof x.url === "string")
+    .map((x) => ({ url: x.url, requiresApiKey: x.requiresApiKey === true, source: x.source }));
+  const seen = new Set(list.map((x) => x.url));
+  for (const m of news.contentHtml.matchAll(/src\s*=\s*["'](data:image\/[a-z]+;base64,[^"']+)["']/gi))
+    if (!seen.has(m[1])) { seen.add(m[1]); list.push({ url: m[1], data: true, source: "BODY" }); }
+
+  const have = new Set((await env.DB.prepare("SELECT DISTINCT idx FROM news_imgs WHERE num = ?").bind(post.num).all()).results.map((x) => x.idx));
+  const failed = new Set((await env.DB.prepare("SELECT value FROM meta WHERE key = ?").bind("news_img_fail_" + post.num).first() || { value: "" }).value.split(",").filter(Boolean).map(Number));
+  let pending = false;
+  for (let i = 0; i < list.length; i++) {
+    if (have.has(i) || failed.has(i)) continue;
+    if (used >= budget) { pending = true; break; }
+    used++;
+    let got = null;
+    try { got = await fetchNewsImage(env, list[i]); } catch (e) { got = null; }
+    if (!got) { failed.add(i); continue; }
+    got = await shrinkImage(env, got);
+    await storeNewsImage(env, post.num, i, got);
+    have.add(i);
+  }
+  await env.DB.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").bind("news_img_fail_" + post.num, [...failed].join(",")).run();
+  if (pending) return { used, pending };
+
+  const srcToIdx = new Map();
+  list.forEach((x, i) => { if (have.has(i)) srcToIdx.set(x.url, i); });
+  let html = await sanitizeNewsHtml(news.contentHtml, srcToIdx);
+  // 본문에 없는 첨부 사진은 글 끝에 붙인다
+  const extra = list.map((x, i) => i).filter((i) => have.has(i) && !html.includes(`"${IMG_PH}${i}"`));
+  if (extra.length) html += `\n<div class="mb-gallery">${extra.map((i) => `<figure><img src="${IMG_PH}${i}" alt="" loading="lazy"></figure>`).join("")}</div>`;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE news_posts SET html = ?, imgs = ?, detail_state = 1 WHERE num = ?").bind(html, have.size, post.num),
+    env.DB.prepare("DELETE FROM news_photos WHERE num = ?").bind(post.num),   // 예전 방식 사진은 더 쓰지 않는다
+    env.DB.prepare("DELETE FROM meta WHERE key = ?").bind("news_img_fail_" + post.num),
+  ]);
+  return { used, pending: false };
+}
+async function syncNewsDetails(env, page, items, nums) {
+  if (!nums.length) return { page, items: 0, more: false, oldest: null };
+  const ph = nums.map(() => "?").join(",");
+  // 아직 안 받은 글 먼저, 그다음 받은 글의 수정 여부(If-Modified-Since: 원본이 304 로 가볍게 답한다)
+  const { results } = await env.DB.prepare(
+    `SELECT num, news_id, detail_lm, detail_state FROM news_posts WHERE detail_state != 2 AND num IN (${ph}) ORDER BY (detail_state = 1), num DESC`
+  ).bind(...nums).all();
+  let used = 0, more = false, errors = 0;
+  for (const post of results) {
+    if (used >= NEWS_IMG_BUDGET) { more = results.some((p) => p.detail_state !== 1); break; }
+    let r;
+    try { r = await syncNewsDetail(env, post, NEWS_IMG_BUDGET - used); }
+    catch (e) { console.log("news detail failed", post.num, String(e && e.message || e)); r = { used: 1, pending: false, error: "network" }; }
+    used += r.used;
+    if (r.error) errors++;
+    if (r.pending) { more = true; break; }
+  }
+  return { page, items: items.length, more, oldest: Math.min(...nums), detail: true, errors };
+}
+
 // 연구원 자료실: 승인된 직원 회원 또는 관리자
 const isStaff = (me) => me && (me.role === "admin" || (me.role === "member" && me.status === "approved" && me.kind === "staff"));
 const STAFF_LINKS = [
@@ -534,17 +731,26 @@ export default {
 
       const newsOne = /^\/api\/news\/(\d+)$/.exec(path);
       const newsPhoto = /^\/api\/news\/(\d+)\/photo\/(\d+)$/.exec(path);
-      if ((newsOne || newsPhoto) && req.method === "GET") {
+      const newsImg = /^\/api\/news\/(\d+)\/img\/(\d+)$/.exec(path);
+      if ((newsOne || newsPhoto || newsImg) && req.method === "GET") {
         if (!me) return fail(req, env, 401, "학부모 회원 로그인이 필요합니다.");
         if (!canReadNews(me)) return fail(req, env, 403, me.status === "pending" ? "가입 승인 후 볼 수 있습니다." : "볼 수 있는 권한이 없습니다.");
+        if (newsImg) {
+          const { results } = await env.DB.prepare("SELECT mime, data FROM news_imgs WHERE num = ? AND idx = ? ORDER BY part").bind(Number(newsImg[1]), Number(newsImg[2])).all();
+          if (!results.length) return fail(req, env, 404, "사진을 찾을 수 없습니다.");
+          const parts = results.map((x) => new Uint8Array(x.data));
+          const out = new Uint8Array(parts.reduce((a, p) => a + p.byteLength, 0));
+          let off = 0; for (const p of parts) { out.set(p, off); off += p.byteLength; }
+          return new Response(out, { headers: { "Content-Type": results[0].mime, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", ...cors(req, env) } });
+        }
         if (newsPhoto) {
           const row = await env.DB.prepare("SELECT mime, data FROM news_photos WHERE num = ? AND idx = ?").bind(Number(newsPhoto[1]), Number(newsPhoto[2])).first();
           if (!row) return fail(req, env, 404, "사진을 찾을 수 없습니다.");
           return new Response(new Uint8Array(row.data), { headers: { "Content-Type": row.mime, "Cache-Control": "private, max-age=86400", ...cors(req, env) } });
         }
-        const n = await env.DB.prepare("SELECT num, title, date, before_text, after_json, photos FROM news_posts WHERE num = ?").bind(Number(newsOne[1])).first();
+        const n = await env.DB.prepare("SELECT num, title, date, before_text, after_json, photos, html, imgs, detail_state FROM news_posts WHERE num = ?").bind(Number(newsOne[1])).first();
         if (!n) return fail(req, env, 404, "글을 아직 준비하고 있습니다. 잠시 뒤에 다시 열어 주세요.");
-        return json(req, env, { news: { num: n.num, title: n.title, date: n.date, before: n.before_text, after: JSON.parse(n.after_json || "[]"), photos: n.photos } });
+        return json(req, env, { news: { num: n.num, title: n.title, date: n.date, before: n.before_text, after: JSON.parse(n.after_json || "[]"), photos: n.photos, html: n.detail_state === 1 ? n.html : "", imgs: n.imgs } });
       }
       if (path === "/api/members/me" && req.method === "DELETE") {
         if (!me) return fail(req, env, 401, "로그인이 필요합니다.");

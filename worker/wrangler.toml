@@ -19,5 +19,10 @@ database_name = "foxlc"
 database_id = "3874da5f-59b9-4b45-8e05-68549fef6a33"
 migrations_dir = "migrations"
 
+# 폭스뉴스 본문 사진이 크면 가로 1600px 로 줄여 저장 (Cloudflare Images)
+[images]
+binding = "IMAGES"
+
 # 비밀값(코드에 넣지 않음): npx wrangler secret put SESSION_SECRET
+# 폭스뉴스 상세 API 키: Cloudflare 대시보드 > foxlc-api > Settings > Variables and Secrets 에 FOXNEWS_API_KEY (Secret)
 # (선택) 칼럼을 올리면 사이트를 바로 다시 만들기: npx wrangler secret put GITHUB_TOKEN  (Actions: read & write 권한)

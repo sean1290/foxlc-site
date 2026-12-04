@@ -59,6 +59,45 @@
     note.appendChild(el("p", {}, [el("b", { text: (u.name || u.username) + "님, " }), "회원으로 로그인되어 있습니다. 글을 누르면 본문과 사진을 볼 수 있습니다."]));
   });
 
+  /* 상세 API 로 받은 본문 HTML: 서버에서 정리한 것을 한 번 더 허용 목록으로 걸러서 넣는다 */
+  var KEEP = { P: 1, BR: 1, SPAN: 1, DIV: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, S: 1, STRIKE: 1, DEL: 1, INS: 1, SUB: 1, SUP: 1, SMALL: 1, MARK: 1,
+    H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, PRE: 1, CODE: 1, HR: 1, FIGURE: 1, FIGCAPTION: 1,
+    TABLE: 1, THEAD: 1, TBODY: 1, TFOOT: 1, TR: 1, TH: 1, TD: 1, CAPTION: 1, COLGROUP: 1, COL: 1, A: 1, IMG: 1, IFRAME: 1 };
+  var ATTR = { style: 1, colspan: 1, rowspan: 1, start: 1, span: 1, href: 1, target: 1, rel: 1, src: 1, alt: 1, loading: 1, "class": 1,
+    allowfullscreen: 1, allow: 1, referrerpolicy: 1, title: 1 };
+  var DROP_ALL = /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE|FORM|NOSCRIPT)$/;
+  function drop(c) { c.parentNode.removeChild(c); }
+  function scrub(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1) { drop(c); return; }
+      if (!KEEP[c.tagName]) {
+        if (DROP_ALL.test(c.tagName)) { drop(c); return; }
+        scrub(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); drop(c); return;
+      }
+      Array.prototype.slice.call(c.attributes).forEach(function (a) { if (!ATTR[a.name]) c.removeAttribute(a.name); });
+      if (c.tagName === "A") { var h = c.getAttribute("href") || ""; if (h && !/^(https?:|mailto:|#)/i.test(h)) c.removeAttribute("href"); }
+      if (c.tagName === "IFRAME" && !/^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(c.getAttribute("src") || "")) { drop(c); return; }
+      if (c.tagName === "IMG" && !/^foxlc-img:\d+$/.test(c.getAttribute("src") || "")) { drop(c); return; }
+      scrub(c);
+    });
+  }
+  function renderHtml(body, n, num) {
+    var doc = new DOMParser().parseFromString("<div>" + n.html + "</div>", "text/html");
+    var root = doc.body.firstChild; scrub(root);
+    while (root.firstChild) body.appendChild(document.adoptNode(root.firstChild));
+    body.classList.add("mb-rich");
+    Array.prototype.slice.call(body.querySelectorAll("img")).forEach(function (img, k) {
+      var i = img.getAttribute("src").split(":")[1];
+      img.removeAttribute("src"); if (!img.alt) img.alt = n.title + " 사진 " + (k + 1);
+      var wrap = img.closest("figure") || img; wrap.classList.add("loading");
+      fetch(API + "/api/news/" + num + "/img/" + i, { headers: { Authorization: "Bearer " + getToken() } })
+        .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) { img.src = URL.createObjectURL(b); wrap.classList.remove("loading"); })
+        .catch(function () { if (img.parentNode) drop(img); });
+    });
+  }
+
   /* ── 폭스뉴스 글: 승인된 학부모에게만 본문 · 사진 ── */
   var box = $("#mbNews");
   if (box) me().then(function (u) {
@@ -74,6 +113,7 @@
     var num = box.getAttribute("data-num");
     api("GET", "/api/news/" + num).then(function (d) {
       var n = d.news, body = el("div", { class: "mb-body" });
+      if (n.html) { renderHtml(body, n, num); box.innerHTML = ""; box.appendChild(body); return; }
       if (n.before) body.appendChild(el("p", { text: n.before }));
       for (var i = 0; i < n.photos; i++) (function (i) {
         var fig = el("figure", { class: "mb-photo loading" });
