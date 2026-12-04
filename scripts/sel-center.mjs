@@ -91,9 +91,9 @@ export const SEL_PAGES = {
     file: "sel/index.html", key: "sel/about", title: "SEL 센터",
     description: "폭스러닝센터 SEL 센터는 아이들이 자신을 이해하고, 타인과 건강하게 관계 맺으며, 스스로 생각하고 행동하는 힘을 기르는 교육을 연구합니다. 심리검사 · 상담과 사회정서학습(SEL) 프로그램을 운영합니다.",
     image: "img/institutes/id.jpg",
-    body: (r, { columns }) => `
+    body: (r) => `
 ${hero(`${r}img/institutes/id.jpg`, "SEL 센터 상담실", "FOX SEL CENTER", "SEL 센터", "자신을 이해하고, 건강하게 관계 맺고,<br>스스로 생각하고 행동하는 힘", "아이들이 자신을 이해하고, 타인과 건강하게 관계 맺으며, 스스로 생각하고 행동하는 힘을 기르는 교육을 연구합니다.")}
-${toc([["what", "SEL 센터란"], ["competency", "FOX SEL 역량"], ["map", "SEL 탐험지도"], ["research", "연구 프로그램"], ...(columns ? [["column", "SEL 칼럼"]] : [])])}
+${toc([["what", "SEL 센터란"], ["competency", "FOX SEL 역량"], ["map", "SEL 탐험지도"], ["research", "연구 프로그램"]])}
 
 ${sec("01", "what", "SEL 센터란?", `
     <p class="ip-big sel-wide">FOX SEL 센터는 <b>심리평가와 상담</b>을 통해 아이의 건강한 마음 성장과 부모-자녀 관계를 지원하고, <b>사회정서학습(SEL) 프로그램</b>을 통해 아이들의 사회·정서적 역량을 키워갑니다.</p>
@@ -136,11 +136,6 @@ ${sec("04", "research", "연구 프로그램", `
         <a class="sel-link" href="${r}sel/programs/#lab">FOX SEL 프로그램 보기 →</a>
       </article>
     </div>`, "ip-tint")}
-
-${columns ? sec("05", "column", "SEL 칼럼", `
-    <p class="ip-intro">SEL센터장이 전하는 발달 · 검사 · 양육 이야기</p>
-    <div class="col-grid">${columns}</div>
-    <div class="more"><a class="btn ghost" href="${r}column/">칼럼 더 보기 →</a></div>`) : ""}
 
 ${selCta(r)}`,
   },
