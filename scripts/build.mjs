@@ -2,11 +2,21 @@
 // 외부 패키지 없이 Node 20+ 만으로 돈다.  실행: node scripts/build.mjs
 // 모든 링크는 상대 경로라서, 도메인 루트든 하위 폴더(GitHub Pages 프로젝트 주소)든 그대로 동작한다.
 import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// 이미지 내용이 바뀌면 주소(?v=)도 바뀌게 해서, 브라우저에 남은 예전 이미지가 보이지 않게 한다.
+const _ver = new Map();
+const v = (rel) => {
+  if (!_ver.has(rel)) {
+    const f = path.join(ROOT, "static", decodeURIComponent(rel));
+    _ver.set(rel, existsSync(f) ? "?v=" + createHash("md5").update(readFileSync(f)).digest("hex").slice(0, 8) : "");
+  }
+  return rel + _ver.get(rel);
+};
 const DIST = path.join(ROOT, "dist");
 const json = async (f) => JSON.parse(await readFile(path.join(ROOT, f), "utf8"));
 const config = await json("site.config.json");
@@ -204,10 +214,10 @@ ${body(r)}
 ${file === "index.html" && config.popup && config.popup.enabled ? `
 <dialog class="promo" id="promo" tabindex="-1" autofocus data-id="${esc(config.popup.id)}" data-end="${esc(config.popup.endDate || "")}" aria-label="안내">
   <div class="promo-stage">
-    ${config.popup.slides.map((sl, i) => `<img class="promo-slide"${i ? " hidden" : ""} src="${r}${esc(sl.image)}" alt="${esc(sl.alt)}"${i ? ' loading="lazy"' : ""}>`).join("")}${config.popup.slides.length > 1 ? `
+    ${config.popup.slides.map((sl, i) => `<img class="promo-slide"${i ? " hidden" : ""} src="${r}${esc(v(sl.image))}" alt="${esc(sl.alt)}"${i ? ' loading="lazy"' : ""}>`).join("")}${config.popup.slides.length > 1 ? `
     <button type="button" class="promo-nav prev" aria-label="이전 장">‹</button><button type="button" class="promo-nav next" aria-label="다음 장">›</button>
     <span class="promo-count">1 / ${config.popup.slides.length}</span>
-    <a class="promo-zoom" href="${r}${esc(config.popup.slides[0].image)}" target="_blank" rel="noopener">크게 보기</a>` : ""}
+    <a class="promo-zoom" href="${r}${esc(v(config.popup.slides[0].image))}" target="_blank" rel="noopener">크게 보기</a>` : ""}
   </div>
   <div class="promo-bar">
     <button type="button" class="promo-skip">24시간 동안 다시 열람하지 않습니다.</button>
@@ -1018,7 +1028,7 @@ page({
 const NAVER_FEED = "https://map.naver.com/p/entry/place/1874946138?placePath=%2Ffeed";
 const ymd = (d) => `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6, 8)}`;
 const noticeCard = (r, n, hidden = false) => `<a class="card notice-card" href="${r}notice/${n.feedId}/" data-stat="notice" data-stat-id="${n.feedId}"${hidden ? " hidden" : ""}>
-        <div class="poster">${n.photos ? `<img src="${r}naver-img/${n.feedId}/0.jpg" alt="${esc(n.title)} 포스터" loading="lazy">` : ""}</div>
+        <div class="poster">${n.photos ? `<img src="${r}${v(`naver-img/${n.feedId}/0.jpg`)}" alt="${esc(n.title)} 포스터" loading="lazy">` : ""}</div>
         <div class="card-body">
           <div class="date">${ymd(n.date)}</div>
           <h3 class="card-title">${esc(n.title)}</h3>
@@ -1061,15 +1071,15 @@ notices.forEach((n, i) => {
   const newer = notices[i - 1], older = notices[i + 1];
   page({
     file: `notice/${n.feedId}/index.html`, key: "news/videos", title: n.title, rx: true,
-    ogType: "article", jsonld: articleLd(n.title, `${n.date.slice(0, 4)}-${n.date.slice(4, 6)}-${n.date.slice(6, 8)}`, n.photos ? `naver-img/${n.feedId}/0.jpg` : "", `notice/${n.feedId}/`),
-    description: noticeExcerpt(n.text), image: n.photos ? `naver-img/${n.feedId}/0.jpg` : undefined,
+    ogType: "article", jsonld: articleLd(n.title, `${n.date.slice(0, 4)}-${n.date.slice(4, 6)}-${n.date.slice(6, 8)}`, n.photos ? v(`naver-img/${n.feedId}/0.jpg`) : "", `notice/${n.feedId}/`),
+    description: noticeExcerpt(n.text), image: n.photos ? v(`naver-img/${n.feedId}/0.jpg`) : undefined,
     body: (r) => `
 <div class="page-body" style="padding-top:56px"><div class="wrap">
   <article class="notice">
     ${(() => {
       const ps = [
-        ...Array.from({ length: n.photos }, (_, k) => ({ src: `${r}naver-img/${n.feedId}/${k}.jpg`, alt: `${n.title} 포스터` })),
-        ...(noticePosters[n.feedId] || []).map((p) => ({ src: `${r}img/notice/${encodeURIComponent(p.file)}`, alt: p.alt || `${n.title} 포스터` })),
+        ...Array.from({ length: n.photos }, (_, k) => ({ src: `${r}${v(`naver-img/${n.feedId}/${k}.jpg`)}`, alt: `${n.title} 포스터` })),
+        ...(noticePosters[n.feedId] || []).map((p) => ({ src: `${r}${v(`img/notice/${encodeURIComponent(p.file)}`)}`, alt: p.alt || `${n.title} 포스터` })),
       ];
       const imgs = ps.map((p, k) => `<a class="np-slide" href="${p.src}" ${ext}${k ? " hidden" : ""}><img src="${p.src}" alt="${esc(p.alt)}${ps.length > 1 ? ` (${k + 1}/${ps.length})` : ""}"${k ? ' loading="lazy"' : ""}></a>`).join("\n        ");
       return ps.length > 1 ? `<div class="notice-posters np-slider" role="region" aria-roledescription="포스터 넘겨보기" aria-label="포스터 ${ps.length}장">
