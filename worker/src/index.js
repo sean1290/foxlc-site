@@ -38,11 +38,14 @@
 //            POST /api/staff/posts/:id/comments · DELETE /api/staff/comments/:id
 //            GET  /api/staff/events?from=YYYY-MM-DD&to=YYYY-MM-DD   캘린더
 //            POST /api/staff/events · PUT/DELETE /api/staff/events/:id
+//  창작 스튜디오  /api/studio/*  (src/studio.js 참고: 승인된 회원이 보고, 직원이 올린다)
 //  방문통계  POST /api/stat/hit             페이지 방문 기록 (쿠키 없음, IP 저장 안 함)
 //            GET  /api/admin/stats?days=N  관리자 화면 '방문 통계' (관리자)
 //
 // 로그인 토큰은 HMAC 서명한 짧은 문자열(7일)이며 Authorization: Bearer 로 보낸다.
 // 사이트(github.io)와 API(workers.dev)의 주소가 달라 쿠키 대신 이 방식을 쓴다.
+
+import { studio, studioCleanup } from "./studio.js";
 
 const TOKEN_DAYS = 7;
 const PBKDF2_ITER = 100000;
@@ -532,9 +535,13 @@ function tempPassword() {
   return Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => abc[b % abc.length]).join("");
 }
 
+let studioHandle;
+const studioInit = () => studioHandle || (studioHandle = studio({ json, fail, body, str, isStaff, canRead: canReadNews, hmacKey, b64u, fromB64u, enc }));
+
 // ── 라우터 ──────────────────────────────────────────────
 export default {
   async fetch(req, env, ctx) {
+    studioInit();
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "");
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
@@ -648,6 +655,7 @@ export default {
       }
 
       const me = await readToken(env, req);
+      if (path.startsWith("/api/studio/")) return await studioHandle(req, env, ctx, url, path, me);
 
       // 좋아요 · 댓글
       const rxDel = /^\/api\/rx\/comments\/(\d+)$/.exec(path);
@@ -1022,6 +1030,7 @@ export default {
     ctx.waitUntil((async () => {
       for (let i = 0; i < 3; i++) { const r = await syncNewsPage(env, 1); if (!r.more) break; }
       await env.DB.prepare("DELETE FROM hits WHERE day < ?").bind(kstDay(Date.now() - 400 * 864e5)).run();
+      await studioCleanup(env);
       await env.DB.prepare("DELETE FROM logins WHERE day < ?").bind(kstDay(Date.now() - 400 * 864e5)).run();
     })().catch((e) => console.error("news sync", e)));
   },

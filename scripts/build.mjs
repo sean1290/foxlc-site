@@ -83,7 +83,7 @@ const rxBox = (kind, id) => `<section class="rx" data-rx="${kind}" data-rx-id="$
 // ── 공통 틀 ─────────────────────────────────────────────
 // file: dist 기준 경로 (예: "about/lab/index.html"), key: 메뉴에서 현재 위치 표시용
 const API_BASE = (process.env.FOXLC_API ?? config.apiBase ?? "").replace(/\/$/, "");
-function layout({ file, key, title, description = DESC, body, image, board, member, rx, stats, staff, noindex, jsonld, ogType }) {
+function layout({ file, key, title, description = DESC, body, image, board, member, rx, stats, staff, studio, noindex, jsonld, ogType }) {
   const depth = file.split("/").length - 1;
   const r = "../".repeat(depth);              // 사이트 루트로 가는 상대 경로
   const cur = (k) => (k === key ? ' aria-current="page"' : "");
@@ -159,6 +159,7 @@ ${file === "index.html" ? `<link rel="preload" as="image" href="${r}img/hero.jpg
         <ul class="sub">
           <li><a href="${r}news/"${cur("news/blog")}>폭스뉴스</a></li>
           <li><a href="${r}videos/"${cur("news/videos")}>폭스 소식</a></li>
+          <li><a href="${r}studio/"${cur("news/studio")}>창작 스튜디오</a></li>
         </ul>
       </div>
       <div class="nav-item">
@@ -230,7 +231,8 @@ ${file === "index.html" && config.popup && config.popup.enabled ? `
 <script src="${r}js/member.js" defer></script>` : ""}${rx ? `
 <script src="${r}js/react.js" defer></script>` : ""}${stats ? `
 <script src="${r}js/stats.js" defer></script>` : ""}${staff ? `
-<script src="${r}js/staff.js" defer></script>` : ""}
+<script src="${r}js/staff.js" defer></script>` : ""}${studio ? `
+<script src="${r}js/studio.js" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -987,6 +989,16 @@ page({
 </div></div>`,
 });
 
+// ── 창작 스튜디오 (학생 작품: 직원이 올리고 승인된 회원이 본다) — 내용은 로그인 후 API 에서 받는다
+page({
+  file: "studio/index.html", key: "news/studio", title: "창작 스튜디오", member: true, studio: true,
+  description: "폭스러닝센터 아이들이 만든 작품(사진·영상·HTML 작품)을 모아 보는 회원 전용 공간입니다.",
+  body: () => `<div class="page-head"><div class="wrap"><div class="eyebrow">CREATIVE STUDIO</div><h1>창작 스튜디오</h1><p>아이들이 직접 만든 작품을 모아 보는 공간입니다 <span class="sr-who" id="stWho"></span></p></div></div>
+<div class="page-body"><div class="wrap" id="studio">
+  <div id="stView"><p class="rc-empty">확인 중입니다…</p></div>
+</div></div>`,
+});
+
 // ── 회원 (학부모 · 직원: 로그인 · 가입 신청) ─────────────────────
 page({
   file: "member/index.html", key: "member", title: "로그인", member: true, noindex: true,
@@ -1393,7 +1405,7 @@ page({
     const groups = [
       ["센터 소개", [L("about/", "About Us"), L("about/experts/", "전문가 소개"), L("about/lab/", "연구소 소개"), L("about/facilities/", "센터 시설"), L("about/agreements/", "교육 협약"), L("about/directions/", "오시는 길")]],
       ["SEL 센터", [L("sel/", "소개"), L("sel/programs/", "프로그램"), L("sel/growx/", "Grow-X SEL"), L("column/", "SEL 칼럼")]],
-      ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("videos/#videos", "폭스 YouTube")]],
+      ["폭스 소식", [L("news/", "폭스뉴스"), L("videos/", "폭스 소식"), L("videos/#videos", "폭스 YouTube"), L("studio/", "창작 스튜디오 (회원 전용)")]],
       ["감정체크", [L("emotion-check/", "감정체크 체험"), L("growth/", "성장관리 시스템")]],
       ["프로그램", [L(CAMP_URL, "글로벌캠프", true), L(INST_URL, "기관 체험", true)]],
       ["문의 · 안내", [L("#contact", "문의하기"), L("staff/", "연구원 자료실 (직원 전용)"), L("recruit/", "채용공고"), L("privacy/", "개인정보처리방침")]],
