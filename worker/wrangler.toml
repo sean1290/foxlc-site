@@ -10,8 +10,9 @@ GITHUB_REPO = "sean1290/foxlc-site"
 ALLOWED_ORIGINS = "https://foxlc.foxconnect.kr,https://sean1290.github.io,http://localhost:8081"
 
 # 매일 20:20 (한국 시간) 폭스뉴스 새 글 본문·사진 가져오기
+# 매시 47분: 사이트 업데이트(GitHub Actions)를 시작한다 — GITHUB_TOKEN 비밀값이 있을 때만
 [triggers]
-crons = ["20 11 * * *"]
+crons = ["20 11 * * *", "47 * * * *"]
 
 [[d1_databases]]
 binding = "DB"

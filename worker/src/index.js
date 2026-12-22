@@ -1027,6 +1027,7 @@ export default {
 
   // 매일 한 번: 폭스뉴스 첫 페이지의 새 글 본문·사진을 저장한다
   async scheduled(event, env, ctx) {
+    if (event.cron === "47 * * * *") { await triggerRebuild(env, ctx); return; }
     ctx.waitUntil((async () => {
       for (let i = 0; i < 3; i++) { const r = await syncNewsPage(env, 1); if (!r.more) break; }
       await env.DB.prepare("DELETE FROM hits WHERE day < ?").bind(kstDay(Date.now() - 400 * 864e5)).run();

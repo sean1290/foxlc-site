@@ -6,8 +6,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # GitHub 예약 실행은 몇 시간씩 늦어질 때가 많아서 3시간마다 돈다 (KST 02:40, 05:40, … 20:40, 23:40)
-    - cron: "40 */3 * * *"
+    # 1시간마다 (매시 17분). GitHub 예약 실행은 자주 늦어지거나 건너뛰어서,
+    # API 서버(Cloudflare Worker)도 GITHUB_TOKEN 이 있으면 매시 47분에 이 작업을 직접 시작한다.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
